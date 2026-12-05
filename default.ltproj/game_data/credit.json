@@ -4,7 +4,6 @@
         "sub_nid": "Useful tools",
         "credit_type": "List",
         "category": "Resources",
-        "custom_header": "Useful tools",
         "icon_index": [],
         "contrib": [
             [
@@ -14,26 +13,6 @@
             [
                 "Klokinator",
                 "Fire Emblem Graphics Repository"
-            ],
-            [
-                "Nuramon, RRSKAI",
-                "Wyvern Lord battle animation"
-            ],
-            [
-                "Flasuban, Nuramon, UltraFenix",
-                "Halberdier (M) battle animation"
-            ],
-            [
-                "Flasuban, Nuramon, UltraFenix, Omega Zero",
-                "Halberdier (F) battle animation"
-            ],
-            [
-                "Jotari",
-                "Sentinel battle animation"
-            ],
-            [
-                "Mercenary Lord",
-                "Dragoon battle animation"
             ]
         ]
     }
