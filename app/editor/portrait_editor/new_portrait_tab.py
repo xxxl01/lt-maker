@@ -1,0 +1,81 @@
+from typing import (Optional)
+
+from PyQt5.QtGui import QIcon
+from PyQt5.QtWidgets import QDialog, QMessageBox
+
+from app.data.resources.resources import RESOURCES
+from app.editor.edit_history import HISTORY
+from app.data.resources.resource_types import ResourceType as RType
+from app.editor import reference_dialogs
+
+from app.data.resources.portraits import PortraitCatalog
+from app.extensions.custom_gui import ResourceListView
+from app.editor.data_editor import SingleResourceEditor
+from app.editor.base_database_gui import DatabaseTab
+from app.editor.new_editor_tab import NewEditorTab
+
+from app.editor.portrait_editor import portrait_model, new_portrait_properties
+from app.utilities.typing import NID
+
+
+class NewPortraitDatabase(NewEditorTab):
+    catalog_type = PortraitCatalog
+    properties_type = new_portrait_properties.NewPortraitProperties
+    allow_rename = True
+    allow_duplicate = False
+
+    @classmethod
+    def edit(cls, parent=None):
+        return SingleResourceEditor(NewPortraitDatabase, ['portraits'], parent)
+
+    @property
+    def data(self):
+        return self._res.portraits
+
+    def get_icon(self, portrait_nid: NID) -> Optional[QIcon]:
+        if not self.data.get(portrait_nid):
+            return None
+        pix = portrait_model.get_chibi(portrait_nid)
+        if pix:
+            return QIcon(pix.scaled(32, 32))
+        return None
+
+    def create_new(self, nid):
+        portraits = portrait_model.create_new(self)
+        if portraits:
+            for portrait in portraits:
+                if self.data.get(portrait.nid):
+                    # i don't think this ever happens, anyway?
+                    # but i preserve it here just in case
+                    QMessageBox.warning(self, 'Warning', 'ID %s already in use' % portrait.nid)
+                    return False
+                self.data.append(portrait)
+            return [portrait.nid for portrait in portraits]
+        return False
+
+    def _on_nid_changed(self, old_nid: NID, new_nid: NID):
+        HISTORY.rewrite(RType.PORTRAITS, old_nid, new_nid)
+
+    def _on_delete(self, nid: NID) -> bool:
+        return reference_dialogs.check_delete(RType.PORTRAITS, nid, 'Portrait', self)
+
+def get():
+    window = SingleResourceEditor(NewPortraitDatabase, ['portraits'], picker=True)
+    result = window.exec_()
+    if result == QDialog.Accepted:
+        selected_portrait = window.tab.right_frame.current
+        return selected_portrait, True
+    else:
+        return None, False
+
+# Testing
+# Run "python -m app.editor.portrait_editor.new_portrait_tab" from main directory
+if __name__ == '__main__':
+    import sys
+    from PyQt5.QtWidgets import QApplication
+    app = QApplication(sys.argv)
+    from app.data.serialization.versions import CURRENT_SERIALIZATION_VERSION
+    RESOURCES.load('default.ltproj', CURRENT_SERIALIZATION_VERSION)
+    window = SingleResourceEditor(NewPortraitDatabase, ['portraits'])
+    window.show()
+    app.exec_()
