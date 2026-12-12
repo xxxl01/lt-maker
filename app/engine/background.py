@@ -43,16 +43,24 @@ class SpriteBackground():
     def fade_out(self):
         self.state = 'out'
 
+def preload_still_panorama(panorama):
+    if panorama.num_frames == 1 and panorama.full_path and not panorama.images and panorama.preloaded_image is None:
+        panorama.preloaded_image = engine.image_load(panorama.full_path)
+
+
 class PanoramaBackground():
     def __init__(self, panorama, speed=125, loop=True, autoscale=True):
         self.counter = 0
         self.panorama = panorama
         if not self.panorama.images:
             for path in self.panorama.get_all_paths():
-                image = engine.image_load(path)
+                image = self.panorama.preloaded_image
+                if image is None:
+                    image = engine.image_load(path)
                 if autoscale and image.get_size() != (WINWIDTH, WINHEIGHT):
                     image = engine.transform_scale(image, (WINWIDTH, WINHEIGHT))
                 self.panorama.images.append(image)
+                self.panorama.preloaded_image = None
 
         self.speed = speed
         self.loop = loop

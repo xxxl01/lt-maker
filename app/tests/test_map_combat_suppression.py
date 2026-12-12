@@ -114,6 +114,7 @@ class PlaybackSuppressionTests(EngineTestCase):
         combat = MapCombat.__new__(MapCombat)
         combat.playback = []
         combat.animations = []
+        combat._previewed_hit_brushes = set()
         combat.health_bars = {}
         combat.no_hit_flash = flags.get('no_hit_flash', False)
         combat.no_hit_sfx = flags.get('no_hit_sfx', False)
@@ -162,6 +163,32 @@ class PlaybackSuppressionTests(EngineTestCase):
             combat.playback = [pb.CritVibrate(target)]
             self.handle(combat)
             self.assertEqual(expected_calls, target.sprite.start_vibrate.call_count)
+
+    def test_result_sound_starts_with_its_label_and_plays_only_once(self):
+        from app.engine.combat import map_combat, playback as pb
+
+        for show_label, mute in ((True, False), (False, False), (True, True)):
+            with self.subTest(show_label=show_label, mute=mute):
+                combat = self.build_combat(no_hit_sfx=mute)
+                target = self.build_target()
+                combat.playback = [pb.HitSound('No Damage'), pb.HitAnim('MapGlancingHit', target),
+                                   pb.HitSound('Attack Hit 1')]
+                animation = MagicMock(full_text_frame=8) if show_label else None
+                with (
+                    patch.object(map_combat.RESOURCES.animations, 'get', return_value=animation),
+                    patch.object(map_combat, 'MapAnimation'),
+                    patch.object(map_combat, 'get_sound_thread') as sound,
+                ):
+                    play_sfx = sound.return_value.play_sfx
+                    combat._preview_hit_results()
+                    early_sounds = ['No Damage'] if show_label and not mute else []
+                    self.assertEqual(early_sounds, [call.args[0] for call in play_sfx.call_args_list])
+                    self.assertEqual(int(show_label), len(combat.animations))
+
+                    combat._handle_playback()
+                    all_sounds = [] if mute else ['No Damage', 'Attack Hit 1']
+                    self.assertEqual(all_sounds, [call.args[0] for call in play_sfx.call_args_list])
+                    self.assertEqual(int(show_label), len(combat.animations))
 
     def test_hit_sound_is_suppressed_by_the_hit_sfx_hook(self):
         from app.engine.combat import playback as pb

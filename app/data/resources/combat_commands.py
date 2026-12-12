@@ -167,6 +167,9 @@ anim_commands = Data([
 
     CombatAnimationCommand('start_hit', 'Start Normal Hit Routine', None, None, 'process'),
     CombatAnimationCommand('wait_for_hit', 'Wait for End of Normal Hit Routine', ('frame', 'frame'), (None, None), 'process'),
+    CombatAnimationCommand('start_dodge', "Start Opponent's Dodge", None, None, 'process'),
+    CombatAnimationCommand('hold_dodge', 'Hold Dodge Until Opponent Retracts', None, None, 'process'),
+    CombatAnimationCommand('release_dodge', "Release Opponent's Dodge", None, None, 'process'),
     CombatAnimationCommand('miss', 'Miss', None, None, 'process'),
     CombatAnimationCommand('spell', 'Cast Spell', ('effect',), (None,), 'process'),
     CombatAnimationCommand('spell_hit', 'Spell Hit', None, None, 'process'),

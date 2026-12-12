@@ -16,6 +16,7 @@ class MapAnimation(WithResources, Prefab):
 
         self.frame_x, self.frame_y = 1, 1
         self.num_frames = 1
+        self.full_text_frame = 0  # First fully legible frame of a combat result label
         self.speed: int = 75
         self.frame_times: List[int] = [1]
         self.use_frame_time: bool = False
@@ -34,6 +35,8 @@ class MapAnimation(WithResources, Prefab):
         s_dict['frame_x'] = self.frame_x
         s_dict['frame_y'] = self.frame_y
         s_dict['num_frames'] = self.num_frames
+        if self.full_text_frame:
+            s_dict['full_text_frame'] = self.full_text_frame
         s_dict['speed'] = self.speed
         s_dict['frame_times'] = ','.join([str(_) for _ in self.frame_times])
         s_dict['use_frame_time'] = self.use_frame_time
@@ -45,6 +48,7 @@ class MapAnimation(WithResources, Prefab):
         self.frame_x = s_dict['frame_x']
         self.frame_y = s_dict['frame_y']
         self.num_frames = s_dict['num_frames']
+        self.full_text_frame = s_dict.get('full_text_frame', 0)
         if s_dict.get('frame_times') is not None: # Current method
             self.speed = s_dict['speed']
             self.frame_times = [int(_) for _ in s_dict['frame_times'].split(',')]

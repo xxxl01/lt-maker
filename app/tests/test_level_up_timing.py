@@ -43,6 +43,25 @@ class LevelUpTimingTests(LevelUpSteps, EngineTestCase):
     # Its level up banner is timed in frames, as the GBA's is
     project = 'default.ltproj'
 
+    def test_exp_bar_advances_one_point_per_frame_across_a_level(self):
+        harness = self.start_harness()
+        game = harness.start_level('0')
+        unit = game.get_unit('Eirika')
+        unit.exp = 90
+        game.exp_instance.append((unit, 30, None, 'init'))
+        game.state.change('exp')
+        harness.run_until(lambda: harness.state == 'exp' and
+                          getattr(game.state.current_state(), 'exp_bar', None) and
+                          game.state.current_state().state.get_state() == 'exp0')
+        bar = game.state.current_state().exp_bar
+        self.addCleanup(setattr, engine_harness, 'FRAME_MS', engine_harness.FRAME_MS)
+        values = []
+        for tick in range(31):
+            engine_harness.FRAME_MS = round((tick + 1) * 1000 / 60) - round(tick * 1000 / 60)
+            harness.step()
+            values.append(bar.num)
+        self.assertEqual([*range(91, 101), *range(1, 21), 20], values)
+
     def test_banner_plays_for_as_long_as_it_is_drawn_to(self):
         '''
         The banner was advanced twice a frame, once to see whether it was over

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import pygame
 
@@ -70,6 +71,48 @@ class PlanUpdatesTests(unittest.TestCase):
 
     def test_sped_up_runs_that_many_updates_and_never_catches_up(self):
         self.assertEqual([4, 4, 4], self.run_frames([17, 100, 17], update_ms=30, game_speed=4))
+
+class ManualClock:
+    def __init__(self):
+        self.now = 0
+        self.sleep_calls = []
+        self.overshoot_ns = 0
+
+    def perf_counter_ns(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.sleep_calls.append(seconds)
+        self.now += round(seconds * 1_000_000_000) + engine.Clock.SPIN_NS + self.overshoot_ns
+
+
+class FrameClockTests(unittest.TestCase):
+    def setUp(self):
+        self.time = ManualClock()
+        patcher = patch.object(engine, 'time', self.time)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.clock = engine.Clock()
+
+    def test_small_overshoots_do_not_shift_the_schedule(self):
+        self.time.overshoot_ns = 200_000
+        self.clock.tick()
+        self.time.overshoot_ns = 100_000
+        self.clock.tick()
+
+        self.assertEqual(2 * engine.Clock.FRAME_NS + 100_000, self.time.now)
+
+    def test_long_hitch_restarts_the_schedule_without_a_burst(self):
+        self.time.now = 500_000_000
+        self.assertEqual(500, self.clock.tick())
+        self.assertEqual([], self.time.sleep_calls)
+        self.assertAlmostEqual(engine.FRAME_MS, self.clock.tick(), places=5)
+
+    def test_measuring_for_the_async_loop_does_not_wait(self):
+        self.time.now = 7_250_000
+        self.assertEqual(7.25, self.clock.measure())
+        self.assertEqual([], self.time.sleep_calls)
+
 
 if __name__ == '__main__':
     unittest.main()

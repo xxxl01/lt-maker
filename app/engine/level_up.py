@@ -110,6 +110,13 @@ class ExpState(State):
 
         self.level_up_sound_played = False
 
+    def exp_at_time(self, current_time: int) -> int:
+        # Game time alternates 16 and 17 ms. Recover whole frames before
+        # counting points so the bar never repeats a point then skips the next.
+        frames = round((current_time - self.start_time) / engine.FRAME_MS)
+        points = min(frames, abs(self.exp_gain))
+        return self.old_exp + (points if self.exp_gain >= 0 else -points)
+
     def begin(self):
         game.cursor.hide()
 
@@ -169,13 +176,14 @@ class ExpState(State):
 
         # Increment exp until done or 100 exp is reached
         elif self.state.get_state() == 'exp0':
-            progress = (current_time - self.start_time)/float(self.total_time_for_exp)
-            progress = utils.clamp(progress, 0, 1)
-            exp_set = self.old_exp + progress * self.exp_gain
-            self.exp_bar.update(exp_set)
-            exp_set = int(exp_set)
+            exp_set = self.exp_at_time(current_time)
+            if exp_set < 0 and self.unit.level > 1:
+                self.exp_bar.update(100 + exp_set)
+            else:
+                self.exp_bar.update(max(0, exp_set))
 
             if self.mana_bar:
+                progress = utils.clamp((current_time - self.start_time) / self.total_time_for_exp, 0, 1)
                 mana_set = self.old_mana + progress * self.mana_to_gain
                 self.mana_bar.update(mana_set)
                 mana_set = int(mana_set)
@@ -228,11 +236,8 @@ class ExpState(State):
                 # Otherwise, we're probably about to level up!
 
         elif self.state.get_state() == 'exp100':
-            progress = (current_time - self.start_time)/float(self.total_time_for_exp)
-            exp_set = self.old_exp + (self.exp_gain * progress) - 100
-            exp_set = min(self.old_exp + self.exp_gain - 100, exp_set)
+            exp_set = self.exp_at_time(current_time) - 100
             self.exp_bar.update(exp_set)
-            exp_set = int(exp_set)
 
             if exp_set >= self.old_exp + self.exp_gain - 100:
                 get_sound_thread().stop_sfx('Experience Gain')
@@ -253,11 +258,8 @@ class ExpState(State):
                 self.start_time = current_time
 
         elif self.state.get_state() == 'exp-100':
-            progress = (current_time - self.start_time)/float(self.total_time_for_exp)
-            exp_set = 100 + self.old_exp + (self.exp_gain * progress)
-            exp_set = max(100 + self.old_exp + self.exp_gain, exp_set)
+            exp_set = 100 + self.exp_at_time(current_time)
             self.exp_bar.update(exp_set)
-            exp_set = int(exp_set)
 
             if exp_set <= 100 + self.old_exp + self.exp_gain:
                 get_sound_thread().stop_sfx('Experience Gain')

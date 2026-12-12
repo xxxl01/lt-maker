@@ -13,6 +13,7 @@ class Panorama(WithResources, Prefab):
         self.nid = nid
         self.full_path = full_path  # Ignores numbers at the end
         self.num_frames = num_frames
+        self.preloaded_image = None  # Native-size still, until its first background uses it
         self.images = []
         self.pixmaps = []
 

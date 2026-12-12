@@ -10,7 +10,7 @@ from app.data.database.database import DB
 from app.utilities import file_utils, utils
 
 from app.constants import WINWIDTH, WINHEIGHT, VERSION, FPS
-from app.engine import engine
+from app.engine import engine, frame_trace
 from app.engine.input_manager import get_input_manager
 from app.engine.utils import garbage
 
@@ -102,7 +102,7 @@ def draw_fps(surf, fps_records):
         num_frames = len(fps_records)
         fps = int(num_frames / (total_time / 1000))
         max_frame = max(fps_records)
-        min_fps = 1000 // max_frame
+        min_fps = int(1000 // max_frame)
     else:  # On the very first frame, can't figure out what the FPS is yet.
         fps, min_fps = "--", "--"
 
@@ -158,6 +158,10 @@ class MainLoop():
     page after every frame (run_async)
     """
     SOFT_RESET_TIME = 3  # seconds
+    # Reserve enough time to read input and render just before each submission.
+    INITIAL_WORK_LEAD_NS = 4_000_000
+    WORK_HEADROOM_NS = 1_000_000
+    WORK_LEAD_DECAY_NS = 250_000
 
     def __init__(self, game, wait_out_frame: bool):
         """wait_out_frame: whether run_frame holds the thread until the frame's
@@ -175,6 +179,7 @@ class MainLoop():
 
         self.surf = engine.create_surface((WINWIDTH, WINHEIGHT))
         self.clock = engine.Clock()
+        self._work_lead_ns = self.INITIAL_WORK_LEAD_NS
         self.fps_records = collections.deque(maxlen=FPS)
         self.inp = get_input_manager()
 
@@ -190,16 +195,22 @@ class MainLoop():
         # How long one update took last frame, in milliseconds
         self.update_ms = 0
 
-        # For LT_FRAME_STATS: each frame's milliseconds updating and presenting
+        # For LT_FRAME_STATS: track work separately from the interval between submissions.
         self._stats_update_ms: list[float] = []
         self._stats_present_ms: list[float] = []
-        self._stats_start = time.perf_counter()
+        self._stats_frame_ms: list[float] = []
+        self._stats_frame_number = 0
+        self._stats_last_present_ns: int | None = None
 
     def run_frame(self) -> bool:
         """Runs one frame. Returns False once the player quits"""
+        if _frame_stats:
+            trace = frame_trace.FrameTrace(time.perf_counter_ns(), self.game.state.current())
         from app.engine.sound import get_sound_thread
         game, inp = self.game, self.inp
 
+        if self.wait_out_frame:
+            self.clock.wait_for_work(self._work_lead_ns)
         start = time.perf_counter_ns()
 
         raw_events = engine.get_events()
@@ -234,6 +245,9 @@ class MainLoop():
         else:
             self._soft_reset_start_time = None
 
+        if _frame_stats:
+            input_done = time.perf_counter_ns()
+
         # game loop. catch and log any errors in this loop.
         if self._error_mode:
             self.surf = engine.write_system_msg(self.surf, self._error_msg)
@@ -243,6 +257,8 @@ class MainLoop():
                     file_utils.startfile(log_file)
         else:
             try:
+                if _frame_stats:
+                    frame_trace.active = trace
                 updates_start = time.perf_counter()
                 for update in range(num_updates):
                     engine.update_time(held_buttons_too=self.game_speed == 1 or update == 0)
@@ -272,7 +288,12 @@ class MainLoop():
                 # If we're in editor/debug mode, just throw the error normally
                 if cf.SETTINGS['debug']:
                     raise e
+            finally:
+                if _frame_stats:
+                    frame_trace.active = None
 
+        if _frame_stats:
+            state_done = time.perf_counter_ns()
         get_sound_thread().update(raw_events)
         updated = time.perf_counter_ns()
 
@@ -283,10 +304,21 @@ class MainLoop():
 
         save_screenshot(raw_events, self.surf)
 
+        ready = time.perf_counter_ns()
+        if self.wait_out_frame:
+            # Raise the lead after an expensive frame and ease it back when cheap,
+            # so a quiet scene does not take input unnecessarily early.
+            self._work_lead_ns = min(self.clock.FRAME_NS, max(
+                ready - start + self.WORK_HEADROOM_NS,
+                self._work_lead_ns - self.WORK_LEAD_DECAY_NS))
+            frame_ms = self.clock.tick()
+            submit = time.perf_counter_ns()
+        else:
+            submit = ready
         engine.update_display()
-
         end = time.perf_counter_ns()
-        ms_elapsed = (end - start) / 1e6
+
+        ms_elapsed = (ready - start + end - submit) / 1e6
         if _profile and ms_elapsed > _profile_threshold:
             if _profile_threshold != _default_profile_threshold:
                 print(f"Engine took longer than {_profile_threshold}ms: {ms_elapsed}", flush=True)
@@ -294,29 +326,45 @@ class MainLoop():
                 print(f"Engine took: {ms_elapsed}", flush=True)
 
         if _frame_stats:
-            self._record_frame_stats((updated - start) / 1e6, (end - updated) / 1e6)
+            self._stats_frame_number += 1
+            trace.report(self._stats_frame_number, self._stats_last_present_ns, game.state.current_state(),
+                         start, input_done, state_done, updated, ready, submit, end)
+            present_ms = (ready - updated + end - submit) / 1e6
+            self._record_frame_stats((updated - start) / 1e6, present_ms, end)
 
-        frame_ms = self.clock.tick() if self.wait_out_frame else self.clock.measure()
+        if not self.wait_out_frame:
+            frame_ms = self.clock.measure()
         self.fps_records.append(frame_ms)
         game.playtime += frame_ms
         self.behind += frame_ms
         return True
 
-    def _record_frame_stats(self, update_ms: float, present_ms: float):
+    def _record_frame_stats(self, update_ms: float, present_ms: float, presented_ns: int):
+        previous_ns = self._stats_last_present_ns
+        self._stats_last_present_ns = presented_ns
+        if previous_ns is None:
+            return
         self._stats_update_ms.append(update_ms)
         self._stats_present_ms.append(present_ms)
-        if len(self._stats_update_ms) < FRAME_STATS_WINDOW:
+        self._stats_frame_ms.append((presented_ns - previous_ns) / 1e6)
+        count = len(self._stats_frame_ms)
+        if count < FRAME_STATS_WINDOW:
             return
-        now = time.perf_counter()
-        fps = len(self._stats_update_ms) / (now - self._stats_start)
-        update, present = sorted(self._stats_update_ms), sorted(self._stats_present_ms)
-        p95 = int(len(update) * 0.95)
-        print("LTPERF state=%s fps=%.1f update_mean=%.2f update_p95=%.2f update_max=%.1f present_mean=%.2f present_max=%.1f" %
-              (self.game.state.current(), fps, sum(update) / len(update), update[p95], update[-1],
-               sum(present) / len(present), present[-1]), flush=True)
+        update = sorted(self._stats_update_ms)
+        present = sorted(self._stats_present_ms)
+        frame = sorted(self._stats_frame_ms)
+        fps = count * 1000 / sum(frame)
+        p95 = math.ceil(count * 0.95) - 1
+        p99 = math.ceil(count * 0.99) - 1
+        print("LTPERF state=%s fps=%.1f update_mean=%.2f update_p95=%.2f update_max=%.1f "
+              "present_mean=%.2f present_max=%.1f present_p95=%.2f "
+              "frame_p50=%.2f frame_p95=%.2f frame_p99=%.2f frame_max=%.1f" %
+              (self.game.state.current(), fps, sum(update) / count, update[p95], update[-1],
+               sum(present) / count, present[-1], present[p95],
+               frame[(count - 1) // 2], frame[p95], frame[p99], frame[-1]), flush=True)
         self._stats_update_ms.clear()
         self._stats_present_ms.clear()
-        self._stats_start = now
+        self._stats_frame_ms.clear()
 
 def run(game):
     main_loop = MainLoop(game, wait_out_frame=True)

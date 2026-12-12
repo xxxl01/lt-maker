@@ -3,6 +3,9 @@ from unittest.mock import MagicMock, patch
 
 from app.engine import action  # noqa: F401 -- avoids a circular import, see test_menu_options
 from app.engine.combat import animation_combat
+from app.engine import battle_animation
+from app.data.resources.combat_anims import CombatAnimation, WeaponAnimation
+from app.data.resources.combat_palettes import Palette
 
 
 def build_combat():
@@ -97,6 +100,34 @@ class AnimationCombatTargetCursorTests(unittest.TestCase):
     def test_nothing_shown_for_a_combat_that_is_skipped(self):
         frames = self.cursor_frames(ai_combat=True, skip=True)
         self.assertEqual([False], frames)
+
+
+class BattleAnimationCacheTests(unittest.TestCase):
+    def test_force_map_animation_preserves_the_lookup_result(self):
+        with patch.object(battle_animation.item_system, 'force_map_anim', return_value=True):
+            self.assertIs(False, battle_animation.get_battle_anim(object(), object()))
+
+    def test_combatants_share_frames_without_sharing_playback_state(self):
+        resource = CombatAnimation('Fighter')
+        weapon = WeaponAnimation('Axe')
+        palette = Palette('Red')
+        args = resource, weapon, palette.nid, palette
+        left_unit, right_unit = object(), object()
+
+        with patch.dict(battle_animation.battle_anim_registry, clear=True):
+            prepared = battle_animation.BattleAnimation.prepare_anim(*args)
+            self.assertIsNone(prepared.unit)
+            left = battle_animation.BattleAnimation.get_anim(*args, left_unit, None)
+            left.frame_count = 7
+            right = battle_animation.BattleAnimation.get_anim(*args, right_unit, None)
+
+        self.assertIs(left, prepared)
+        self.assertIs(left.unit, left_unit)
+        self.assertIs(right.unit, right_unit)
+        self.assertIsNot(left, right)
+        self.assertIs(left.image_directory, right.image_directory)
+        self.assertEqual(7, left.frame_count)
+        self.assertEqual(0, right.frame_count)
 
 
 if __name__ == '__main__':

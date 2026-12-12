@@ -744,8 +744,7 @@ class AnimationCombat(BaseCombat, MockCombat):
         self._apply_actions()
         self._handle_playback(sound)
 
-        if miss:
-            self.miss_anim()
+        self.show_hit_result(miss=miss)
 
     def spell_hit(self):
         self._apply_actions()
@@ -755,9 +754,10 @@ class AnimationCombat(BaseCombat, MockCombat):
         if not any(brush.nid in hp_brushes for brush in self.playback):
             self.current_battle_anim.resume()
 
-        # If damage is 0 and this is a damaging spell
-        if self.get_damage() <= 0 and any(brush.nid in ('damage_hit', 'damage_crit') for brush in self.playback):
-            self.no_damage()
+        self.show_hit_result()
+
+    def is_no_damage_hit(self) -> bool:
+        return self.get_damage() <= 0 and any(brush.nid in ('damage_hit', 'damage_crit') for brush in self.playback)
 
     def _handle_playback(self, sound=True):
         hp_brushes = ('damage_hit', 'damage_crit', 'heal_hit')
@@ -1021,6 +1021,7 @@ class AnimationCombat(BaseCombat, MockCombat):
             (defender.get_hp() <= 0 if after_attack else self.get_damage() >= defender.get_hp())
 
     def set_up_combat_animation(self):
+        self._hit_result_previewed = False
         self.state = 'anim'
         _, _, defender, _, self.current_battle_anim = self.get_actors()
         alternate_pose = self.get_from_playback('alternate_battle_pose')
@@ -1195,9 +1196,6 @@ class AnimationCombat(BaseCombat, MockCombat):
             proc_icon.draw(surf)
         self.proc_icons = [proc_icon for proc_icon in self.proc_icons if not proc_icon.done]
 
-        # Damage Numbers
-        self.draw_damage_numbers(surf, (left_range_offset, right_range_offset, total_shake_x, total_shake_y))
-
         # make the combat ui (nametags & bars) fade out when appropriate
         ui_fade_states = ['name_tags_out', 'all_out', 'entrance',
                           'fade_in', 'red_cursor', 'init', 'arena_out',
@@ -1270,6 +1268,8 @@ class AnimationCombat(BaseCombat, MockCombat):
         surf.blit(combat_surf, (0, 0))
 
         self.foreground.draw(surf)
+        # Keep the hit flash behind the damage readout.
+        self.draw_results(surf, (left_range_offset, right_range_offset, total_shake_x, total_shake_y))
 
         if self.bg_black:
             bg_black = image_mods.make_translucent(self.bg_black, self.bg_black_progress)

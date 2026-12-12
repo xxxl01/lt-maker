@@ -3,16 +3,19 @@ from app.engine import engine, image_mods
 from app.utilities import utils
 import math
 
+def load_animation_image(anim) -> engine.Surface:
+    if anim.image is None:
+        anim.image = engine.image_load(anim.full_path, convert_alpha=True)
+    return anim.image
+
+
 # Generic Animation Object
 # Used, for instance, for miss and no damage animations
 
 class Animation():
     def __init__(self, anim, position, delay=0, loop=False, hold=False, reverse=False, speed_adj: float = 1, contingent=False):
         self.nid = anim.nid
-        if not anim.image:
-            anim.image = engine.image_load(anim.full_path)
-            anim.image = anim.image.convert_alpha()
-        self.sprite = anim.image
+        self.sprite = load_animation_image(anim)
         self.xy_pos = position
         self.position = position
         self.frame_x, self.frame_y = anim.frame_x, anim.frame_y
@@ -33,7 +36,15 @@ class Animation():
         self.width = self.sprite.get_width() // self.frame_x
         self.height = self.sprite.get_height() // self.frame_y
 
-        self.image = engine.subsurface(self.sprite, (0, 0, self.width, self.height))
+        # Fade the complete label as a unit over its authored lifetime.
+        self.full_text_frame = utils.clamp(anim.full_text_frame, 0, self.num_frames - 1)
+        if self.full_text_frame:
+            # The first update consumes one frame before the first draw.
+            first_frame_ms = utils.frames2ms(1) if self.use_frame_time else delay
+            self.label_duration = max(1, self.get_wait() - first_frame_ms)
+        left = (self.full_text_frame % self.frame_x) * self.width
+        top = (self.full_text_frame // self.frame_x) * self.height
+        self.image = engine.subsurface(self.sprite, (left, top, self.width, self.height))
 
         self.counter = 0
         self.frames_held = 0
@@ -100,6 +111,8 @@ class Animation():
                     self.counter = 0
                     self.frames_held = 0
                     self.delay = 0
+                    if self.full_text_frame:
+                        self.first_update = current_time
                 elif self.hold:
                     self.counter = self.num_frames - 1
                 else:
@@ -122,6 +135,9 @@ class Animation():
         if self.tint_after_delay == self.counter:
             self.tint = engine.BlendMode.BLEND_RGB_ADD
 
+        if self.full_text_frame:
+            return done
+
         # Now actually create image
         if self.reverse:
             frame_counter = self.num_frames - 1 - self.counter
@@ -142,6 +158,21 @@ class Animation():
             image = image_mods.change_color(self.image, blend)
         else:
             image = self.image
+        if self.full_text_frame:
+            elapsed = current_time - self.first_update - self.delay
+            fade_in_ms = min(90, self.label_duration / 2)
+            fade_out_ms = min(150, self.label_duration / 2)
+            exit_start = self.label_duration - fade_out_ms
+            if elapsed < fade_in_ms:
+                remaining = (1 - elapsed / fade_in_ms) ** 2
+                y += round(4 * remaining)
+                image = image_mods.make_translucent(image, 0.55 * remaining)
+            elif not self.hold and elapsed > exit_start:
+                progress = (elapsed - exit_start) / fade_out_ms
+                if progress >= 1:
+                    return surf
+                y -= round(5 * progress)
+                image = image_mods.make_translucent(image, progress)
         if self.tint:
             engine.blit(surf, image, (x, y), None, engine.BlendMode.convert(self.tint))
         else:

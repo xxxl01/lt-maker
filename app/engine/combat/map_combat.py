@@ -16,6 +16,13 @@ from app.utilities import utils
 from app.engine.combat.simple_combat import SimpleCombat
 
 
+RESULT_LABEL_SOUNDS = {
+    'MapMiss': 'Attack Miss 2',
+    'MapNoDamage': 'No Damage',
+    'MapGlancingHit': 'No Damage',
+}
+
+
 class MapCombat(SimpleCombat):
     alerts: bool = True
 
@@ -46,6 +53,7 @@ class MapCombat(SimpleCombat):
         self.actions = []
 
         self.animations = []
+        self._previewed_hit_brushes: set[int] = set()
         self.health_bars = {}
 
         self.first_phase = True
@@ -291,8 +299,10 @@ class MapCombat(SimpleCombat):
                     self.set_state('anim')
 
         elif self.state == 'anim':
-            if self._skip or current_time > 83:
+            impact_wait_ms = 83
+            if self._skip or current_time > impact_wait_ms:
                 self._handle_playback()
+                self._previewed_hit_brushes.clear()
                 self._apply_actions()
 
                 # Force update hp bars so we can get timing info
@@ -305,6 +315,9 @@ class MapCombat(SimpleCombat):
                 else:
                     self.hp_bar_time = 0
                 self.set_state('hp_bar_wait')
+            elif (not self._previewed_hit_brushes
+                  and current_time >= impact_wait_ms - int(engine.FRAME_MS)):
+                self._preview_hit_results()
 
         elif self.state == 'hp_bar_wait':
             if self._skip or current_time > self.hp_bar_time:
@@ -457,6 +470,31 @@ class MapCombat(SimpleCombat):
                         'splash', defender, None, self.attacker, (None, None, None, None))
                     self.health_bars[defender] = splash_health
 
+    def _preview_hit_results(self):
+        label_sounds = set()
+        for brush in self.get_from_playback('hit_anim'):
+            if self.add_hit_animation(brush, early=True):
+                self._previewed_hit_brushes.add(id(brush))
+                sound = RESULT_LABEL_SOUNDS.get(brush.anim)
+                if sound:
+                    label_sounds.add(sound)
+
+        if label_sounds and not self.no_hit_sfx:
+            for brush in self.get_from_playback('hit_sound'):
+                if brush.sound in label_sounds:
+                    get_sound_thread().play_sfx(brush.sound)
+                    self._previewed_hit_brushes.add(id(brush))
+
+    def add_hit_animation(self, brush, *, early=False) -> bool:
+        animation = RESOURCES.animations.get(brush.anim)
+        pos = brush.defender.position
+        if not animation or not pos:
+            return False
+        if early and not animation.full_text_frame:
+            return False
+        self.animations.append(MapAnimation(animation, pos))
+        return True
+
     def _handle_playback(self):
         damage_lookup = {}
         for b in self.playback:
@@ -464,6 +502,8 @@ class MapCombat(SimpleCombat):
                 damage_lookup[(b.attacker, b.defender, b.item)] = b.true_damage
                 
         for brush in self.playback:
+            if id(brush) in self._previewed_hit_brushes:
+                continue
             if brush.nid == 'unit_tint_add':
                 if self.no_hit_flash:
                     continue
@@ -497,11 +537,7 @@ class MapCombat(SimpleCombat):
                 for health_bar in self.health_bars.values():
                     health_bar.shake(shake)
             elif brush.nid == 'hit_anim':
-                anim = RESOURCES.animations.get(brush.anim)
-                pos = brush.defender.position
-                if anim and pos:
-                    anim = MapAnimation(anim, pos)
-                    self.animations.append(anim)
+                self.add_hit_animation(brush)
             elif brush.nid == 'damage_hit':
                 damage = brush.damage
                 if damage <= 0 or self.no_damage_numbers:

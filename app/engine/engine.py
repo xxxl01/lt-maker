@@ -1,4 +1,6 @@
+import os
 import sys
+import time
 from typing import Tuple, TypeAlias
 from enum import Enum
 
@@ -26,6 +28,7 @@ constants = {'current_time': 0,
              'running': True}
 
 fast_quit = False
+_scaled_display = False
 
 # === engine functions ===
 def init():
@@ -47,10 +50,28 @@ def set_title(text):
     pygame.display.set_caption(text)
 
 def build_display(size):
+    global _scaled_display
+    _scaled_display = False
     if sys.platform == 'emscripten':
         # The page scales the display to the window. Resizable, SDL would keep
         # resizing it to the size the page shows it at
         return pygame.display.set_mode(size)
+    if sys.platform == 'win32' and os.environ.get('LT_GPU_DISPLAY') == '1':
+        try:
+            fullscreen = cf.SETTINGS['fullscreen']
+            flags = pygame.SCALED | (pygame.FULLSCREEN if fullscreen else pygame.RESIZABLE)
+            # Keep the display surface at game resolution. SDL scales it to the window.
+            surface = pygame.display.set_mode((WINWIDTH, WINHEIGHT), flags, vsync=0)
+            renderer, _ = pygame.display._get_renderer_info()
+            if renderer != 'software':
+                if not fullscreen:
+                    pygame.Window.from_display_module().size = size
+                _scaled_display = True
+                logging.info("GPU display renderer: %s", renderer)
+                return surface
+            logging.warning("SDL selected software rendering for the scaled display.")
+        except (AttributeError, pygame.error) as exc:
+            logging.warning("Could not create a GPU-scaled display: %s", exc)
     try:
         if cf.SETTINGS['fullscreen']:
             return pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
@@ -115,7 +136,10 @@ def push_display(surf, size, new_surf):
         new_surf.blit(pygame.transform.scale(surf, (new_w, new_h)), (x, y))
 
 def update_display():
-    pygame.display.update()
+    if _scaled_display:
+        pygame.display.flip()
+    else:
+        pygame.display.update()
 
 def remove_display():
     pygame.display.quit()
@@ -430,16 +454,49 @@ def get_screensize(init=False):
         return (WINWIDTH * min(cf.SETTINGS['screen_size'], 5), WINHEIGHT * min(cf.SETTINGS['screen_size'], 5))
     return (DISPLAYSURF.get_width(), DISPLAYSURF.get_height())
 
-class Clock():
+class Clock:
+    FRAME_NS = round(1_000_000_000 / FPS)
+    SPIN_NS = 500_000
+    REBASE_NS = 2_000_000
+
     def __init__(self) -> None:
-        self.clock = pygame.time.Clock()
+        self._last_ns = time.perf_counter_ns()
+        self._deadline_ns = self._last_ns + self.FRAME_NS
 
-    def tick(self) -> int:
-        return self.clock.tick(FPS)
+    def wait_for_work(self, lead_ns: int):
+        """Sleep until there is just enough time to prepare the next frame."""
+        sleep_ns = self._deadline_ns - lead_ns - time.perf_counter_ns()
+        if sleep_ns > 0:
+            time.sleep(sleep_ns / 1_000_000_000)
 
-    def measure(self) -> int:
-        """Milliseconds since the last call, as tick, without waiting for the frame's time to be up"""
-        return self.clock.tick()
+    def tick(self) -> float:
+        """Wait for the desktop frame deadline and return elapsed milliseconds."""
+        deadline = self._deadline_ns
+        now = time.perf_counter_ns()
+        sleep_ns = deadline - now - self.SPIN_NS
+        if sleep_ns > 0:
+            time.sleep(sleep_ns / 1_000_000_000)
+            now = time.perf_counter_ns()
+        # Sleep for most of the wait, then use the monotonic clock for the last fraction.
+        while now < deadline:
+            now = time.perf_counter_ns()
+        # Keep the original cadence through small overshoots. After a hitch, start
+        # a new cadence so the engine doesn't submit a burst of frames to catch up.
+        if now - deadline > self.REBASE_NS:
+            deadline = now
+        self._deadline_ns = deadline + self.FRAME_NS
+        return self._elapsed_ms(now)
+
+    def measure(self) -> float:
+        """Return elapsed milliseconds without waiting for a frame deadline."""
+        now = time.perf_counter_ns()
+        self._deadline_ns = now + self.FRAME_NS
+        return self._elapsed_ms(now)
+
+    def _elapsed_ms(self, now: int) -> float:
+        elapsed_ms = (now - self._last_ns) / 1_000_000
+        self._last_ns = now
+        return elapsed_ms
 
 # === System Messages
 

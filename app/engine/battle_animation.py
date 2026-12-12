@@ -1,5 +1,7 @@
 import os
-from typing import Optional, Tuple
+from typing import Literal, Optional, Tuple
+
+from pygame import error as PygameError
 
 from app.constants import WINWIDTH, WINHEIGHT, COLORKEY
 from app.data.resources.resources import RESOURCES
@@ -32,20 +34,23 @@ class BattleAnimation():
     idle_poses = {'Stand', 'RangedStand', 'TransformStand'}
 
     @classmethod
+    def prepare_anim(cls, combat_anim, weapon_anim, palette_name, palette):
+        key = (combat_anim.nid, weapon_anim.nid, palette_name, palette.nid)
+        battle_anim = battle_anim_registry.get(key)
+        if battle_anim is None:
+            battle_anim = cls(weapon_anim, palette_name, palette, None, None)
+            battle_anim_registry[key] = battle_anim
+        return battle_anim
+
+    @classmethod
     def get_anim(cls, combat_anim, weapon_anim, palette_name, palette, unit, item):
-        unique_hash = combat_anim.nid + '_' + weapon_anim.nid + '_' + palette_name + '_' + palette.nid
-        battle_anim = battle_anim_registry.get(unique_hash)
-        if battle_anim:
-            if battle_anim.unit and battle_anim.unit is not unit:
-                # There's already a unit using this animation, just make a new one, I guess
-                battle_anim = cls(weapon_anim, palette_name, palette, unit, item)
-            else:
-                battle_anim.unit = unit
-                battle_anim.item = item
-                battle_anim.clear()
-        else:
-            battle_anim = cls(weapon_anim, palette_name, palette, unit, item)
-            battle_anim_registry[unique_hash] = battle_anim
+        battle_anim = cls.prepare_anim(combat_anim, weapon_anim, palette_name, palette)
+        if battle_anim.unit and battle_anim.unit is not unit:
+            # Each unit needs independent playback state but can share the rendered frames.
+            return cls(weapon_anim, palette_name, palette, unit, item, battle_anim.image_directory)
+        battle_anim.unit = unit
+        battle_anim.item = item
+        battle_anim.clear()
         return battle_anim
 
     @classmethod
@@ -80,7 +85,7 @@ class BattleAnimation():
         self._refresh = anim_prefab.nid.endswith('Refresh')
 
         # Apply palette to frames
-        if image_directory:
+        if image_directory is not None:
             self.image_directory = image_directory
         else:
             self.apply_palette()
@@ -97,6 +102,8 @@ class BattleAnimation():
         self.processing = False
 
         self.wait_for_hit: bool = False
+        self._dodge_started = False
+        self._dodge_waiting_on: Optional[BattleAnimation] = None
         self.script_idx = 0
         self.current_frame = None
         self.under_frame = None
@@ -170,17 +177,15 @@ class BattleAnimation():
 
     def load_full_image(self):
         # Only do load stuff if image does not exist already
-        self.anim_prefab.image = deferred_files.load(self.anim_prefab.full_path, lambda path: engine.image_load(path, convert=True))
+        image = deferred_files.load(self.anim_prefab.full_path, lambda path: engine.image_load(path, convert=True))
         colors = self.current_palette.colors.values()
-        if file_utils.Pltfm.mac():
-            engine.set_colorkey(self.anim_prefab.image, (0, 0, 0), rleaccel=True)
-        else:
-            if COLORKEY in colors:
-                engine.set_colorkey(self.anim_prefab.image, COLORKEY, rleaccel=True)
-            else:  # Effects can use 0, 0, 0 as their colorkey
-                engine.set_colorkey(self.anim_prefab.image, (0, 0, 0), rleaccel=True)
-        for frame in self.anim_prefab.frames:
-            frame.image = engine.subsurface(self.anim_prefab.image, frame.rect)
+        # Effects can use black as their colorkey.
+        colorkey = COLORKEY if COLORKEY in colors and not file_utils.Pltfm.mac() else (0, 0, 0)
+        engine.set_colorkey(image, colorkey, rleaccel=True)
+        frames = [(frame, engine.subsurface(image, frame.rect)) for frame in self.anim_prefab.frames]
+        for frame, frame_image in frames:
+            frame.image = frame_image
+        self.anim_prefab.image = image
 
     def apply_palette(self):
         self.image_directory = {}
@@ -231,6 +236,8 @@ class BattleAnimation():
         self.change_pose(pose)
         self.script_idx = 0
         self.wait_for_hit = True
+        self._dodge_started = False
+        self._dodge_waiting_on = None
         self.reset_frames()
 
     def change_pose(self, pose):
@@ -384,6 +391,10 @@ class BattleAnimation():
     def script(self):
         return self.poses[self.current_pose].timeline
 
+    def _holding_dodge(self) -> bool:
+        attacker = self._dodge_waiting_on
+        return attacker is not None and attacker.current_pose == 'Miss' and attacker.state == 'run'
+
     def update(self):
         self.lr_now = self.lr_offset.pop() if self.lr_offset else None
         if self.state == 'run':
@@ -392,7 +403,7 @@ class BattleAnimation():
                 self.processing = True
                 self.read_script()
             if self.current_pose in self.poses:
-                if self.script_idx >= len(self.script):
+                if self.script_idx >= len(self.script) and not self._holding_dodge():
                     # Check whether we should loop or end
                     if self.current_pose in self.idle_poses:
                         self.script_idx = 0  # Loop
@@ -404,6 +415,8 @@ class BattleAnimation():
                 self.end_current_pose()
 
             self.frame_count += 1
+            if self.state == 'run' and self.frame_count == self.num_frames:
+                self.preview_next_hit()
             if self.entrance_counter:
                 self.entrance_counter -= 1
 
@@ -437,6 +450,23 @@ class BattleAnimation():
         # Remove completed child effects
         self.child_effects = [child for child in self.child_effects if child.state != 'inert']
         self.under_child_effects = [child for child in self.under_child_effects if child.state != 'inert']
+
+    def preview_next_hit(self):
+        preview = getattr(self.owner, 'preview_hit_result', None)
+        if not preview or not self.has_pose(self.current_pose):
+            return
+        # Only look through commands that can run on the same update as the hit.
+        script = self.script
+        for index in range(self.script_idx, len(script)):
+            command = script[index].nid
+            if command in ('start_hit', 'miss', 'spell_hit', 'spell_hit_2'):
+                preview(miss=command == 'miss')
+                return
+            if command in ('frame', 'over_frame', 'under_frame', 'dual_frame',
+                           'frame_with_offset', 'wait', 'end_loop'):
+                return
+            if command == 'wait_for_hit' and self.wait_for_hit:
+                return
 
     def read_script(self):
         if not self.has_pose(self.current_pose):
@@ -509,10 +539,27 @@ class BattleAnimation():
                 self.processing = False
                 self.state = 'wait'
                 self.in_basic_state = True
+        elif command.nid == 'start_dodge':
+            if self.partner_anim and not self._dodge_started:
+                self.partner_anim.dodge()
+                self._dodge_started = True
+                if any(cmd.nid == 'release_dodge' for cmd in self.script[self.script_idx + 1:]):
+                    self.partner_anim._dodge_waiting_on = self
+        elif command.nid == 'hold_dodge':
+            if self._holding_dodge():
+                # Retry this command on the next update without advancing the pose.
+                self.processing = False
+                self.script_idx -= 1
+            else:
+                self._dodge_waiting_on = None
+        elif command.nid == 'release_dodge':
+            if self.partner_anim and self.partner_anim._dodge_waiting_on is self:
+                self.partner_anim._dodge_waiting_on = None
         elif command.nid == 'miss':
             self.owner.start_hit(miss=True)
-            if self.partner_anim:
+            if self.partner_anim and not self._dodge_started:
                 self.partner_anim.dodge()
+            self._dodge_started = False
         elif command.nid == 'spell_hit':
             self.state = 'wait'
             self.processing = False
@@ -520,14 +567,12 @@ class BattleAnimation():
                 self.partner_anim.lr_offset = no_damage_sway()
             self.owner.shake()
             self.owner.spell_hit()
-            self.owner.hit_modifiers()
             self.partner_anim.damaged()
         elif command.nid == 'spell_hit_2':
             self.state = 'wait'
             self.processing = False
             self.owner._shake(4)
             self.owner.spell_hit()
-            self.owner.hit_modifiers()
             self.partner_anim.damaged()
 
         elif command.nid == 'effect':
@@ -904,6 +949,8 @@ class BattleAnimation():
 
 def get_palette(anim_prefab: CombatAnimation, unit) -> tuple:
     palettes = anim_prefab.palettes
+    if not palettes:
+        return None, None
     palette_names = [palette[0] for palette in palettes]
     palette_nids = [palette[1] for palette in palettes]
     team_obj = game.teams.get(unit.team)
@@ -930,7 +977,12 @@ def get_palette(anim_prefab: CombatAnimation, unit) -> tuple:
     current_palette = RESOURCES.combat_palettes.get(palette_nid)
     return palette_name, current_palette
 
-def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False, allow_transform=False, allow_revert=False) -> BattleAnimation:
+def resolve_battle_anim(
+    unit, item, distance=1, klass=None, default_variant=False,
+    allow_transform=False, allow_revert=False, *, warn=True,
+) -> Tuple[CombatAnimation, WeaponAnimation, str, Palette] | Literal[False] | None:
+    """Select and validate animation resources without loading sprite images."""
+    report = logging.warning if warn else logging.debug
     # klass is when you want to force a class (promotion, for instance)
     # Some items never want to have a battle anim
     if item_system.force_map_anim(unit, item):
@@ -960,7 +1012,7 @@ def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False, a
     # Get the palette
     palette_name, palette = get_palette(res, unit)
     if not palette:
-        logging.warning("Could not find valid palette for %s", unit)
+        report("Could not find valid palette for %s", unit)
         return None
 
     # Get the correct weapon anim
@@ -999,7 +1051,7 @@ def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False, a
     if not weapon_anim and weapon_anim_nid.startswith('Ranged'):
         weapon_anim = res.weapon_anims.get(weapon_anim_nid[6:])
     if not weapon_anim:
-        logging.warning("Could not find valid weapon animation. Trying: %s", weapon_anim_nid)
+        report("Could not find valid weapon animation. Trying: %s", weapon_anim_nid)
         return None
 
     # Check spell effects
@@ -1013,7 +1065,7 @@ def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False, a
                 if command.value[0]:
                     effect = command.value[0]
                 elif not item:
-                    logging.warning("Could not find item to use for spell animation in weapon anim %s", weapon_anim_nid)
+                    report("Could not find item to use for spell animation in weapon anim %s", weapon_anim_nid)
                     return None
                 elif unit and item_system.effect_animation(unit, item):
                     effect = item_system.effect_animation(unit, item)
@@ -1021,8 +1073,27 @@ def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False, a
                     effect = item.nid
 
                 if effect not in RESOURCES.combat_effects:
-                    logging.warning("Could not find spell animation for effect %s in weapon anim %s", effect, weapon_anim_nid)
+                    report("Could not find spell animation for effect %s in weapon anim %s", effect, weapon_anim_nid)
                     return None
 
-    battle_anim = BattleAnimation.get_anim(res, weapon_anim, palette_name, palette, unit, item)
-    return battle_anim
+    return res, weapon_anim, palette_name, palette
+
+
+def get_battle_anim(unit, item, distance=1, klass=None, default_variant=False,
+                    allow_transform=False, allow_revert=False) -> BattleAnimation | Literal[False] | None:
+    selection = resolve_battle_anim(unit, item, distance, klass, default_variant, allow_transform, allow_revert)
+    if not selection:
+        return selection
+    return BattleAnimation.get_anim(*selection, unit, item)
+
+
+def preload_battle_anim(unit, item, distance):
+    selection = resolve_battle_anim(unit, item, distance, allow_transform=True, warn=False)
+    if selection:
+        _, weapon_anim, _, _ = selection
+        if weapon_anim.frames and weapon_anim.image is None and not weapon_anim.full_path:
+            return
+        try:
+            BattleAnimation.prepare_anim(*selection)
+        except (OSError, PygameError, ValueError):
+            logging.debug("Could not preload battle animation %s", weapon_anim.nid, exc_info=True)

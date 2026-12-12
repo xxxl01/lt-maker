@@ -1,5 +1,6 @@
 from __future__ import annotations
 import ast
+from time import perf_counter_ns
 from app.data.database.units import UnitPrefab
 from app.data.resources.portraits import PortraitPrefab
 from app.data.resources.resources import RESOURCES
@@ -14,7 +15,7 @@ import app.engine.config as cf
 import app.engine.graphics.ui_framework as uif
 from app.constants import WINHEIGHT, WINWIDTH
 from app.data.database.database import DB
-from app.engine import (action, background, dialog, engine, evaluate,
+from app.engine import (action, background, dialog, engine, evaluate, frame_trace,
                         image_mods, item_funcs)
 from app.engine.game_state import GameState
 from app.engine.input_manager import get_input_manager
@@ -346,9 +347,14 @@ class Event():
         self.state = 'almost_complete'
 
     def process(self):
+        trace = frame_trace.active
         while self.state == 'processing':
             if not self.command_queue:
+                if trace is not None:
+                    fetch_start = perf_counter_ns()
                 next_command = self.processor.fetch_next_command()
+                if trace is not None:
+                    trace.record_command(fetch_start, self, next_command, fetching=True)
                 if not next_command:
                     break
                 self.command_queue.append(next_command)
@@ -362,12 +368,16 @@ class Event():
                 self.command_queue.append(command)  # Move the save command to the back of the queue
                 command = self.command_queue.pop(0)
 
+            if trace is not None:
+                command_start = perf_counter_ns()
             self.logger.debug("Run Event Command: %s", command)
             try:
                 if self.do_skip and command.nid in self.skippable:
                     pass
                 else:
                     self.run_command(command)
+                if trace is not None:
+                    trace.record_command(command_start, self, command, fetching=False)
             except EventError as e:
                 raise e
             except Exception as e:

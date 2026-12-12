@@ -54,6 +54,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     2,
@@ -711,6 +715,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -785,7 +793,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Sword_006"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_006"
                                 ]
                             ],
@@ -833,6 +852,10 @@
                                     34,
                                     "Sword_045"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -1708,6 +1731,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -2561,6 +2588,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -2673,6 +2704,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -2711,6 +2746,10 @@
                                     "Sword_011",
                                     "Sword_011_under"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -3624,6 +3663,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -3835,6 +3878,10 @@
                                     "Unarmed_003",
                                     "Unarmed_003_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -4634,6 +4681,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -4768,6 +4819,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -4798,6 +4853,10 @@
                                     30,
                                     "Lance_077"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -6147,6 +6206,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -6508,6 +6571,10 @@
                                     "Unarmed_003",
                                     "Unarmed_003_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -7383,6 +7450,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -7587,7 +7658,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Lance_016"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_016"
                                 ]
                             ],
@@ -7641,6 +7723,10 @@
                                 [
                                     "Heavy Spear Spin"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -8581,6 +8667,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -8851,6 +8941,10 @@
                                     "Unarmed_003",
                                     "Unarmed_003_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -9845,6 +9939,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -10501,6 +10599,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -10602,6 +10704,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -10691,6 +10797,10 @@
                                     27,
                                     "Sword_062"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -12689,6 +12799,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -13830,6 +13944,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -13966,6 +14084,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -14009,6 +14131,10 @@
                                     30,
                                     "Sword_018"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -15174,6 +15300,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -15318,6 +15448,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -16589,7 +16723,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Sword_013"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_013"
                                 ]
                             ],
@@ -16662,6 +16807,10 @@
                                 [
                                     30
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -19411,7 +19560,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    2,
+                                    "Sword_013"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_013"
                                 ]
                             ],
@@ -19470,6 +19630,10 @@
                                 [
                                     30
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -21240,6 +21404,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -21329,6 +21497,10 @@
                                     27,
                                     "Sword_084"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -22489,6 +22661,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -22543,6 +22719,10 @@
                                     30,
                                     "Sword_085"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -23836,6 +24016,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -24172,6 +24356,10 @@
                                     26,
                                     "Sword_130"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -25886,6 +26074,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -25923,6 +26115,10 @@
                                     30,
                                     "Sword_132"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -28503,6 +28699,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -28849,6 +29049,10 @@
                                     26,
                                     "Axe_135"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -30562,6 +30766,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -30599,6 +30807,10 @@
                                     30,
                                     "Axe_137"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -33387,6 +33599,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -33983,6 +34199,10 @@
                                     26,
                                     "Disarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -34649,6 +34869,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -34775,6 +34999,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -34805,6 +35033,10 @@
                                     30,
                                     "Sword_014"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -35651,6 +35883,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -35877,6 +36113,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "sound",
                                 [
                                     "Heavy Wing Flap"
@@ -35979,6 +36219,10 @@
                                     27,
                                     "Sword_035"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -37329,6 +37573,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -37799,6 +38047,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -37910,6 +38162,10 @@
                                     26,
                                     "Sword_077"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -39175,6 +39431,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -39267,6 +39527,10 @@
                                     30,
                                     "Sword_016"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -40496,6 +40760,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -40965,6 +41233,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -41073,6 +41345,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -42244,6 +42520,10 @@
                                     26,
                                     "Sword_077"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -43509,6 +43789,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -43601,6 +43885,10 @@
                                     30,
                                     "Sword_016"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -44830,6 +45118,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -45302,6 +45594,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -46452,6 +46748,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -46563,6 +46863,10 @@
                                     27,
                                     "Sword_053"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -47745,6 +48049,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -47788,6 +48096,10 @@
                                     30,
                                     "Sword_022"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -48641,6 +48953,10 @@
                                     27,
                                     "Disarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -49814,7 +50130,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Sword_020"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_020"
                                 ]
                             ],
@@ -49848,6 +50175,10 @@
                                     30,
                                     "Sword_022"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -51586,6 +51917,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -51675,7 +52010,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    2,
+                                    "Lance_008"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_008"
                                 ]
                             ],
@@ -51723,6 +52069,10 @@
                                     30,
                                     "Lance_057"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -52919,6 +53269,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -53215,6 +53569,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     5,
@@ -53343,6 +53701,10 @@
                                     27,
                                     "Lance_027"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -53846,7 +54208,18 @@
                             [
                                 "frame",
                                 [
-                                    6,
+                                    3,
+                                    "Lance_003"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_003"
                                 ]
                             ],
@@ -53880,6 +54253,10 @@
                                     30,
                                     "Lance_028"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -54319,6 +54696,10 @@
                                     27,
                                     "Lance_027"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -54875,6 +55256,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -54984,6 +55369,10 @@
                                     29,
                                     "Unarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -55503,6 +55892,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -55554,6 +55947,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     8,
@@ -55577,6 +55974,10 @@
                                     30,
                                     "Lance_029"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -56257,6 +56658,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -56886,6 +57291,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -56946,7 +57355,18 @@
                             [
                                 "frame",
                                 [
-                                    8,
+                                    6,
+                                    "Lance_003"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    2,
                                     "Lance_003"
                                 ]
                             ],
@@ -56980,6 +57400,10 @@
                                     30,
                                     "Lance_034"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -57779,6 +58203,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -58050,6 +58478,10 @@
                                     25,
                                     "Unarmed_003"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -58598,6 +59030,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -58658,7 +59094,18 @@
                             [
                                 "frame",
                                 [
-                                    8,
+                                    6,
+                                    "Lance_003"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    2,
                                     "Lance_003"
                                 ]
                             ],
@@ -58692,6 +59139,10 @@
                                     30,
                                     "Lance_034"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -59491,6 +59942,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -59764,6 +60219,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -59876,6 +60335,10 @@
                                     27,
                                     "Disarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -60705,6 +61168,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -60795,7 +61262,18 @@
                             [
                                 "frame",
                                 [
-                                    11,
+                                    8,
+                                    "Lance_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_005"
                                 ]
                             ],
@@ -60852,6 +61330,10 @@
                                     30,
                                     "Lance_032"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -61799,6 +62281,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -62128,6 +62614,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -62231,6 +62721,10 @@
                                     27,
                                     "Sword_051"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -63318,6 +63812,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -63414,6 +63912,10 @@
                                     30,
                                     "Sword_016"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -64210,6 +64712,10 @@
                                     27,
                                     "Axe_047"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -65703,7 +66209,18 @@
                             [
                                 "frame",
                                 [
-                                    8,
+                                    5,
+                                    "Axe_008"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Axe_008"
                                 ]
                             ],
@@ -65751,6 +66268,10 @@
                                     30,
                                     "Axe_049"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -66755,6 +67276,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -67319,6 +67844,10 @@
                                     27,
                                     "Lance_058"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -68800,7 +69329,18 @@
                             [
                                 "frame",
                                 [
-                                    6,
+                                    3,
+                                    "Lance_008"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_008"
                                 ]
                             ],
@@ -68848,6 +69388,10 @@
                                     30,
                                     "Lance_060"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -69905,6 +70449,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -70782,6 +71330,10 @@
                                     27,
                                     "Lance_058"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -72133,6 +72685,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -72201,7 +72757,18 @@
                             [
                                 "frame",
                                 [
-                                    21,
+                                    18,
+                                    "Axe_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Axe_005"
                                 ]
                             ],
@@ -72235,6 +72802,10 @@
                                     30,
                                     "Axe_038"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -73164,6 +73735,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -73793,6 +74368,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -74074,6 +74653,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -74196,6 +74779,10 @@
                                     27,
                                     "Axe_039"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -74934,7 +75521,18 @@
                             [
                                 "frame",
                                 [
-                                    10,
+                                    9,
+                                    "Axe_009"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    1,
                                     "Axe_009"
                                 ]
                             ],
@@ -74989,6 +75587,10 @@
                                     30,
                                     "Axe_041"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -75716,6 +76318,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -76179,6 +76785,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -76291,6 +76901,10 @@
                                     27,
                                     "Axe_066"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -77393,7 +78007,18 @@
                             [
                                 "frame",
                                 [
-                                    8,
+                                    7,
+                                    "Axe_006"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    1,
                                     "Axe_006"
                                 ]
                             ],
@@ -77472,6 +78097,10 @@
                                     1,
                                     "Axe_068"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -78610,6 +79239,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -79387,6 +80020,10 @@
                                     27,
                                     "Bow_031"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -80225,6 +80862,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -80339,6 +80980,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -80428,6 +81073,10 @@
                                     27,
                                     "Axe_028"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -81233,6 +81882,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -81303,6 +81956,10 @@
                                     30,
                                     "Axe_031"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -81895,6 +82552,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -82352,6 +83013,10 @@
                                     27,
                                     "Axe_011"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -82814,7 +83479,18 @@
                             [
                                 "frame",
                                 [
-                                    20,
+                                    17,
+                                    "Axe_001"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Axe_001"
                                 ]
                             ],
@@ -82901,6 +83577,10 @@
                                     1,
                                     "Axe_013"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -83181,6 +83861,10 @@
                                     27,
                                     "Handaxe_009"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -83619,6 +84303,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -83733,6 +84421,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -83822,6 +84514,10 @@
                                     27,
                                     "Axe_074"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -84712,6 +85408,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     1,
@@ -84762,6 +85462,10 @@
                                     30,
                                     "Axe_093"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -86269,6 +86973,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -86735,6 +87443,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -86838,6 +87550,10 @@
                                     26,
                                     "Bow_027"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -88094,6 +88810,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     4,
@@ -88745,6 +89465,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     4,
@@ -88857,6 +89581,10 @@
                                     26,
                                     "Bow_027"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -89701,6 +90429,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -89815,6 +90547,10 @@
                                     26,
                                     "Bow_025"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -90673,6 +91409,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -91234,6 +91974,10 @@
                                     27,
                                     "Bow_025"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -91861,6 +92605,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     4,
@@ -91973,6 +92721,10 @@
                                     26,
                                     "Bow_025"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -92831,6 +93583,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -93447,6 +94203,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -93527,7 +94287,18 @@
                             [
                                 "frame",
                                 [
-                                    11,
+                                    8,
+                                    "Sword_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_005"
                                 ]
                             ],
@@ -93567,6 +94338,10 @@
                                 [
                                     "Horse Step 2"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -94334,6 +95109,10 @@
                                     27,
                                     "Sword_031"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -95242,6 +96021,10 @@
                                     29,
                                     "Bow_058"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "sound",
@@ -96521,6 +97304,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -97172,6 +97959,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -97252,7 +98043,18 @@
                             [
                                 "frame",
                                 [
-                                    11,
+                                    8,
+                                    "Sword_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_005"
                                 ]
                             ],
@@ -97292,6 +98094,10 @@
                                 [
                                     "Horse Step 2"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -98059,6 +98865,10 @@
                                     27,
                                     "Sword_031"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -98967,6 +99777,10 @@
                                     29,
                                     "Bow_058"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "sound",
@@ -100246,6 +101060,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -100973,6 +101791,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -101019,7 +101841,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    1,
+                                    "Sword_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    4,
                                     "Sword_002"
                                 ]
                             ],
@@ -101052,6 +101885,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -101894,6 +102731,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -102620,6 +103461,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -102666,7 +103511,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    1,
+                                    "Lance_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    4,
                                     "Lance_002"
                                 ]
                             ],
@@ -102699,6 +103555,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -103604,6 +104464,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -103969,6 +104833,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -104700,6 +105568,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -104746,7 +105618,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    1,
+                                    "Sword_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    4,
                                     "Sword_002"
                                 ]
                             ],
@@ -104779,6 +105662,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -105621,6 +106508,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -106347,6 +107238,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -106393,7 +107288,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    1,
+                                    "Lance_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    4,
                                     "Lance_002"
                                 ]
                             ],
@@ -106426,6 +107332,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -107331,6 +108241,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -107698,6 +108612,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     4,
@@ -107843,6 +108761,10 @@
                                     27,
                                     "Sword_049"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "sound",
@@ -109303,6 +110225,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -109357,6 +110283,10 @@
                                     30,
                                     "Sword_050"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -110255,6 +111185,10 @@
                                     27,
                                     "Lance_060"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -111679,7 +112613,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Lance_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_005"
                                 ]
                             ],
@@ -111731,6 +112676,10 @@
                                     30,
                                     "Lance_061"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -112658,6 +113607,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -113377,6 +114330,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "sound",
                                 [
                                     "Horse Step 1"
@@ -113888,6 +114845,10 @@
                                     29,
                                     "Disarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -115126,6 +116087,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "sound",
                                 [
                                     "Horse Step 1"
@@ -115205,7 +116170,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Sword_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_005"
                                 ]
                             ],
@@ -115243,6 +116219,10 @@
                                     30,
                                     "Sword_049"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -116467,6 +117447,10 @@
                                     27,
                                     "Sword_048"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "sound",
@@ -117776,6 +118760,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -117843,7 +118831,18 @@
                             [
                                 "frame",
                                 [
-                                    5,
+                                    2,
+                                    "Lance_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_005"
                                 ]
                             ],
@@ -117881,6 +118880,10 @@
                                     30,
                                     "Lance_060"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -119197,6 +120200,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -120266,6 +121273,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -120416,7 +121427,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Sword_015"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_015"
                                 ]
                             ],
@@ -120471,6 +121493,10 @@
                                     30,
                                     "Sword_060"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -121592,6 +122618,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -122469,6 +123499,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -122619,7 +123653,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Lance_015"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_015"
                                 ]
                             ],
@@ -122674,6 +123719,10 @@
                                     30,
                                     "Lance_069"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -123830,6 +124879,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -124839,6 +125892,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -124989,7 +126046,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "Axe_015"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Axe_015"
                                 ]
                             ],
@@ -125044,6 +126112,10 @@
                                     30,
                                     "Axe_056"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -126055,6 +127127,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -126484,6 +127560,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -126739,6 +127819,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -127644,6 +128728,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -127684,7 +128772,18 @@
                             [
                                 "frame",
                                 [
-                                    8,
+                                    5,
+                                    "Lance_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_002"
                                 ]
                             ],
@@ -127739,6 +128838,10 @@
                                     30,
                                     "Lance_043"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -128786,6 +129889,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -129023,6 +130130,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     4,
@@ -129174,6 +130285,10 @@
                                     "Unarmed_001",
                                     "Unarmed_001_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -130328,6 +131443,10 @@
                                     24,
                                     "Sword_040"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -131762,6 +132881,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -132939,6 +134062,10 @@
                                     24,
                                     "Lance_045"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -134449,6 +135576,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -134878,6 +136009,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -135027,6 +136162,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -135116,6 +136255,10 @@
                                     27,
                                     "Lance_034"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -135882,7 +137025,18 @@
                             [
                                 "frame",
                                 [
-                                    7,
+                                    4,
+                                    "Lance_002"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_002"
                                 ]
                             ],
@@ -135937,6 +137091,10 @@
                                     30,
                                     "Lance_037"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -136684,6 +137842,10 @@
                                     27,
                                     "Lance_034"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -137748,6 +138910,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -137781,7 +138947,18 @@
                             [
                                 "frame",
                                 [
-                                    4,
+                                    1,
+                                    "lorm_sp1_037"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "lorm_sp1_037"
                                 ]
                             ],
@@ -137835,6 +139012,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -138977,6 +140158,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -140048,6 +141233,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -140148,7 +141337,18 @@
                             [
                                 "frame",
                                 [
-                                    24,
+                                    21,
+                                    "Sword_007"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_007"
                                 ]
                             ],
@@ -140188,6 +141388,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -141215,6 +142419,10 @@
                                     27,
                                     "Sword_043"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -142254,6 +143462,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -142354,7 +143566,18 @@
                             [
                                 "frame",
                                 [
-                                    24,
+                                    21,
+                                    "Lance_007"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_007"
                                 ]
                             ],
@@ -142394,6 +143617,10 @@
                                 [
                                     "Weapon Pull"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -143454,6 +144681,10 @@
                                     27,
                                     "Lance_048"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -144610,6 +145841,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -144710,7 +145945,18 @@
                             [
                                 "frame",
                                 [
-                                    24,
+                                    21,
+                                    "Axe_007"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Axe_007"
                                 ]
                             ],
@@ -144751,6 +145997,10 @@
                                 [
                                     "Weapon Swing"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -145767,6 +147017,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -146232,6 +147486,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -146470,6 +147728,10 @@
                                     27,
                                     "Unarmed_002"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -147278,6 +148540,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -147358,7 +148624,18 @@
                             [
                                 "frame",
                                 [
-                                    2,
+                                    1,
+                                    "Lance_005"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    1,
                                     "Lance_005"
                                 ]
                             ],
@@ -147392,6 +148669,10 @@
                                     30,
                                     "Lance_046"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -148355,6 +149636,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -148603,6 +149888,10 @@
                                     "Unarmed_002",
                                     "Unarmed_002_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -150262,6 +151551,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -150358,6 +151651,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -150782,6 +152079,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -150967,6 +152268,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     4,
@@ -151113,6 +152418,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -151209,6 +152518,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -151463,6 +152776,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -152413,6 +153730,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -152502,6 +153823,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -153479,6 +154804,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -154350,6 +155679,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -154439,6 +155772,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -155339,6 +156676,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -156035,6 +157376,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -156618,6 +157963,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -156707,6 +158056,10 @@
                                     27,
                                     "Magic_034"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -157904,6 +159257,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -159080,6 +160437,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -159184,6 +160545,10 @@
                                     27,
                                     "Magic_043"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -160634,6 +161999,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -160847,6 +162216,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -160962,6 +162335,10 @@
                                     27,
                                     "Magic_043"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -162443,6 +163820,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -163891,6 +165272,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -164104,6 +165489,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -164219,6 +165608,10 @@
                                     27,
                                     "Magic_043"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -165684,6 +167077,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -165773,6 +167170,10 @@
                                     27,
                                     "Magic_080"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -167927,6 +169328,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -168203,6 +169608,10 @@
                                     27,
                                     "Magic_078"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -168996,6 +170405,10 @@
                                     27,
                                     "Magic_078"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -170375,6 +171788,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -170643,6 +172060,10 @@
                                     27,
                                     "Magic_082"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -172894,6 +174315,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -172998,6 +174423,10 @@
                                     27,
                                     "Magic_082"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -175249,6 +176678,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -175353,6 +176786,10 @@
                                     27,
                                     "Magic_028"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -176402,6 +177839,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -176491,6 +177932,10 @@
                                     27,
                                     "Magic_028"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -177881,6 +179326,10 @@
                                     27,
                                     "Staff_018"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -178423,6 +179872,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -179470,6 +180923,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -179559,6 +181016,10 @@
                                     27,
                                     "Magic_028"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -180949,6 +182410,10 @@
                                     27,
                                     "Staff_018"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -181499,6 +182964,10 @@
                                     27,
                                     "Magic_047"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -182414,6 +183883,10 @@
                                     27,
                                     "Magic_047"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -184234,6 +185707,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -185101,6 +186578,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -185534,6 +187015,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "dual_frame",
                                 [
                                     4,
@@ -185680,6 +187165,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -186103,6 +187592,10 @@
                                     27,
                                     "Staff_014"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -187207,6 +188700,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -188428,6 +189925,10 @@
                                     27,
                                     "Magic_023"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -189822,6 +191323,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -190062,6 +191567,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -190197,6 +191706,10 @@
                                     12,
                                     "Magic_061"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -191329,6 +192842,10 @@
                                     12,
                                     "Magic_061"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -192984,6 +194501,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -194632,6 +196153,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -194836,7 +196361,18 @@
                             [
                                 "frame",
                                 [
-                                    25,
+                                    22,
+                                    "Monster_022"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Monster_022"
                                 ]
                             ],
@@ -194870,6 +196406,10 @@
                                     30,
                                     "Monster_024"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -195726,6 +197266,10 @@
                                     27,
                                     "Monster_046"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -196763,6 +198307,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -196967,7 +198515,18 @@
                             [
                                 "frame",
                                 [
-                                    25,
+                                    22,
+                                    "Monster_022"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Monster_022"
                                 ]
                             ],
@@ -197001,6 +198560,10 @@
                                     30,
                                     "Monster_024"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -197859,6 +199422,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -198587,6 +200154,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -198736,7 +200307,18 @@
                             [
                                 "frame",
                                 [
-                                    17,
+                                    14,
+                                    "Sword_013"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_013"
                                 ]
                             ],
@@ -198770,6 +200352,10 @@
                                     30,
                                     "Sword_015"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -199600,6 +201186,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -200343,6 +201933,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -200466,7 +202060,18 @@
                             [
                                 "frame",
                                 [
-                                    21,
+                                    18,
+                                    "Lance_011"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_011"
                                 ]
                             ],
@@ -200500,6 +202105,10 @@
                                     30,
                                     "Lance_032"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -201264,6 +202873,10 @@
                                     26,
                                     "Lance_030"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -202046,6 +203659,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -202524,6 +204141,10 @@
                                     "Unarmed_003",
                                     "Unarmed_003_under"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "dual_frame",
@@ -203324,6 +204945,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -203473,7 +205098,18 @@
                             [
                                 "frame",
                                 [
-                                    17,
+                                    14,
+                                    "Sword_013"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Sword_013"
                                 ]
                             ],
@@ -203507,6 +205143,10 @@
                                     30,
                                     "Sword_015"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -204337,6 +205977,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -205165,6 +206809,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -205315,7 +206963,18 @@
                             [
                                 "frame",
                                 [
-                                    21,
+                                    18,
+                                    "Lance_014"
+                                ]
+                            ],
+                            [
+                                "start_dodge",
+                                null
+                            ],
+                            [
+                                "frame",
+                                [
+                                    3,
                                     "Lance_014"
                                 ]
                             ],
@@ -205349,6 +207008,10 @@
                                     30,
                                     "Lance_034"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -206154,6 +207817,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -206954,6 +208621,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     2,
@@ -207507,6 +209178,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -207624,6 +209299,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -208690,6 +210369,10 @@
                                     27,
                                     "Magic_041"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -208807,6 +210490,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -209875,6 +211562,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -209988,6 +211679,10 @@
                                     27,
                                     "Lance_103"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -212105,6 +213800,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     3,
@@ -213264,6 +214963,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     4,
@@ -213382,6 +215085,10 @@
                                     27,
                                     "Lance_095"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "over_frame",
@@ -214403,6 +216110,10 @@
                                 ]
                             ],
                             [
+                                "start_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     2,
@@ -214457,6 +216168,10 @@
                                     30,
                                     "Lance_020"
                                 ]
+                            ],
+                            [
+                                "release_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -215076,6 +216791,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "over_frame",
                                 [
                                     3,
@@ -215200,6 +216919,10 @@
                                 ]
                             ],
                             [
+                                "hold_dodge",
+                                null
+                            ],
+                            [
                                 "frame",
                                 [
                                     5,
@@ -215295,6 +217018,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",
@@ -218295,6 +220022,10 @@
                                     27,
                                     "Dodge2"
                                 ]
+                            ],
+                            [
+                                "hold_dodge",
+                                null
                             ],
                             [
                                 "frame",

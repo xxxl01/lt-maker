@@ -76,6 +76,8 @@ class MockCombat():
         self.damage_numbers = []
         self.proc_icons = []
         self.animations = []
+        self.result_animations = []
+        self._hit_result_previewed = False
 
         self.left_stats = None
         self.right_stats = None
@@ -174,6 +176,7 @@ class MockCombat():
         return self.state == 'done'
 
     def set_up_combat_animation(self):
+        self._hit_result_previewed = False
         self.state = 'anim'
         self.current_battle_anim = self.right_battle_anim
         self.current_battle_anim.start_anim(self.pose)
@@ -185,20 +188,20 @@ class MockCombat():
         if not miss:
             self.state = 'hp_change'
             self.generate_damage_numbers()
-
-        if miss:
+        else:
             self.damage = 0
-            self.miss_anim()
+        self.show_hit_result(miss=miss)
 
     def spell_hit(self):
         self.last_update = engine.get_time()
         self.state = 'hp_change'
         self.generate_damage_numbers()
 
-        if self.get_damage() <= 0:
-            self.no_damage()
+        self.show_hit_result()
 
     def generate_damage_numbers(self):
+        if self.damage <= 0:
+            return
         str_damage = str(self.damage)
         for idx, num in enumerate(str_damage):
             d = gui.DamageNumber(int(num), idx, len(str_damage), True, 'red')
@@ -226,27 +229,47 @@ class MockCombat():
         else:
             return 'red'
 
-    def hit_modifiers(self):
-        if self.get_damage() > 0 and self.get_glancing_hit():
-            self.glancing_hit()
+    def add_result_animation(self, result, team, position):
+        color = self.get_color(team).capitalize()
+        animation = RESOURCES.animations.get(result + color) or RESOURCES.animations.get(result + 'Blue')
+        if animation:
+            self.result_animations.append(Animation(animation, position))
+
+    def preview_hit_result(self, miss=False):
+        if self.state == 'anim' and not self._hit_result_previewed:
+            self.show_hit_result(miss=miss, early=True)
+
+    def show_hit_result(self, miss=False, *, early=False):
+        was_previewed = self._hit_result_previewed
+        if not early:
+            self._hit_result_previewed = False
+
+        if miss or self.get_from_playback('mark_miss'):
+            show_label = self.miss_anim
+        elif self.is_no_damage_hit():
+            show_label = self.no_damage
+        elif self.get_damage() > 0 and self.get_glancing_hit():
+            show_label = self.glancing_hit
+            if not early:
+                self.current_battle_anim.lr_offset = [-1, -3, -5, -3, -1]
+        else:
+            return
+
+        if not was_previewed:
+            show_label()
+        self._hit_result_previewed = early
 
     def hit_spark(self):
-        if self.get_damage() > 0:
-            if self.get_glancing_hit():
-                self.glancing_hit()
+        if self.get_damage() > 0 and not self.get_glancing_hit():
+            if self.current_battle_anim is self.right_battle_anim:
+                position = (-110 + WINWIDTH//2 - 120, -30)
             else:
-                if self.current_battle_anim is self.right_battle_anim:
-                    position = (-110 + WINWIDTH//2 - 120, -30)
-                else:
-                    position = (-40 + WINWIDTH//2 - 120, -30)
-                anim_nid = 'HitSpark'
-                animation = RESOURCES.animations.get(anim_nid)
-                if animation:
-                    anim = Animation(animation, position)
-                    anim.set_tint(engine.BlendMode.BLEND_RGB_ADD)
-                    self.animations.append(anim)
-        else:
-            self.no_damage()
+                position = (-40 + WINWIDTH//2 - 120, -30)
+            animation = RESOURCES.animations.get('HitSpark')
+            if animation:
+                anim = Animation(animation, position)
+                anim.set_tint(engine.BlendMode.BLEND_RGB_ADD)
+                self.animations.append(anim)
 
     def crit_spark(self):
         if self.get_damage() > 0:
@@ -261,8 +284,6 @@ class MockCombat():
                     anim.sprite = engine.flip_horiz(anim.sprite)
                 anim.set_tint(engine.BlendMode.BLEND_RGB_ADD)
                 self.animations.append(anim)
-        else:
-            self.no_damage()
 
     def no_damage(self):
         if self.current_battle_anim is self.right_battle_anim or self.current_battle_anim is self.rp_battle_anim:
@@ -271,46 +292,29 @@ class MockCombat():
         else:
             position = (WINWIDTH//2, 21)
             team = self.left_team()
-        color = self.get_color(team)
-        anim_nid = 'NoDamage%s' % color.capitalize()
-        animation = RESOURCES.animations.get(anim_nid)
-        if animation:
-            anim = Animation(animation, position)
-            self.animations.append(anim)
+        self.add_result_animation('NoDamage', team, position)
 
     def is_no_damage_hit(self) -> bool:
-        """Whether this is a hit that does no damage"""
-        return self.get_damage() <= 0 and any(brush.nid in ('damage_hit', 'damage_crit') for brush in self.playback)
+        return self.get_damage() <= 0
 
     def glancing_hit(self):
+        # Keep the label above the bouncing damage number.
         if self.current_battle_anim is self.right_battle_anim or self.current_battle_anim is self.rp_battle_anim:
-            position = (64, 21)
+            position = (64, 2)
             team = self.right_team()
         else:
-            position = (WINWIDTH//2, 21)
+            position = (WINWIDTH//2, 2)
             team = self.left_team()
-        color = self.get_color(team)
-        anim_nid = 'GlancingHit%s' % color.capitalize()
-        animation = RESOURCES.animations.get(anim_nid)
-        if animation:
-            anim = Animation(animation, position)
-            self.animations.append(anim)
-        # Also offset battle animation by lr_offset
-        self.current_battle_anim.lr_offset = [-1, -3, -5, -3, -1]
+        self.add_result_animation('GlancingHit', team, position)
 
     def miss_anim(self):
-        if self.current_battle_anim is self.right_battle_anim:
+        if self.current_battle_anim is self.right_battle_anim or self.current_battle_anim is self.rp_battle_anim:
             position = (72, 21)
             team = self.right_team()
         else:
             position = (128, 21)  # Enemy's position
             team = self.left_team()
-        color = self.get_color(team)
-        anim_nid = 'Miss%s' % color.capitalize()
-        animation = RESOURCES.animations.get(anim_nid)
-        if animation:
-            anim = Animation(animation, position)
-            self.animations.append(anim)
+        self.add_result_animation('Miss', team, position)
 
     def shake(self):
         # No damage: on the GBA, the screen does not shake (see no_damage_sway)
@@ -426,6 +430,12 @@ class MockCombat():
         for anim in self.animations:
             anim.draw(surf)
 
+    def draw_results(self, surf, offsets):
+        self.result_animations = [anim for anim in self.result_animations if not anim.update()]
+        for anim in self.result_animations:
+            anim.draw(surf)
+        self.draw_damage_numbers(surf, offsets)
+
     def draw_damage_numbers(self, surf, offsets):
         left_range_offset, right_range_offset, total_shake_x, total_shake_y = offsets
         for damage_num in self.damage_numbers:
@@ -457,7 +467,6 @@ class MockCombat():
         self.left_battle_anim.draw_over(surf, shake, left_range_offset, self.pan_offset)
 
         self.draw_anims(surf)
-        self.draw_damage_numbers(surf, (left_range_offset, right_range_offset, total_shake_x, total_shake_y))
-
         self.foreground.draw(surf)
+        self.draw_results(surf, (left_range_offset, right_range_offset, total_shake_x, total_shake_y))
         return surf

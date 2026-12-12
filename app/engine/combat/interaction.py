@@ -1,3 +1,6 @@
+import sys
+from typing import Iterator
+
 from app.utilities import utils
 
 from app.engine import item_system, skill_system, battle_animation
@@ -13,29 +16,52 @@ from app.engine import config as cf
 from app.engine.objects.unit import UnitObject
 from app.engine.objects.item import ItemObject
 
-def has_animation(attacker: UnitObject, item: ItemObject, main_target: tuple, force_animation=False, force_no_animation=False) -> bool:
-    defender: UnitObject = game.board.get_unit(main_target)
+def _animation_defender(attacker: UnitObject, target: tuple,
+                        force_animation=False, force_no_animation=False):
+    defender = game.board.get_unit(target)
+    if not defender or defender is attacker or force_no_animation:
+        return None
+
+    setting = cf.SETTINGS['animation']
+    wanted = (setting == 'Always' or
+              (setting == 'Your Turn' and attacker.team == 'player') or
+              (setting == 'Combat Only' and skill_system.check_enemy(attacker, defender)))
+    toggle_anim = get_input_manager().is_pressed('START')
+    if force_animation or wanted != toggle_anim:
+        return defender
+    return None
+
+
+def has_animation(attacker: UnitObject, item: ItemObject, main_target: tuple,
+                  force_animation=False, force_no_animation=False) -> bool:
+    defender = _animation_defender(attacker, main_target, force_animation, force_no_animation)
     if not defender:
         return False
 
-    def animation_wanted(attacker: UnitObject, defender: UnitObject) -> bool:
-        return cf.SETTINGS['animation'] == 'Always' or \
-            (cf.SETTINGS['animation'] == 'Your Turn' and attacker.team == 'player') or \
-            (cf.SETTINGS['animation'] == 'Combat Only' and skill_system.check_enemy(attacker, defender))
+    distance = utils.calculate_distance(attacker.position, defender.position) if attacker.position and defender.position else 1
+    attacker_anim = battle_animation.resolve_battle_anim(attacker, item, distance)
+    defender_anim = battle_animation.resolve_battle_anim(defender, defender.get_weapon(), distance)
+    return bool(attacker_anim and defender_anim)
 
-    toggle_anim = get_input_manager().is_pressed('START')
-    anim = animation_wanted(attacker, defender) != toggle_anim
-    if attacker is not defender and (anim or force_animation) and not force_no_animation:
-        if attacker.position and defender.position:
-            distance = utils.calculate_distance(attacker.position, defender.position)
-        else:
-            distance = 1
-        attacker_anim = battle_animation.get_battle_anim(attacker, item, distance)
-        def_item = defender.get_weapon()
-        defender_anim = battle_animation.get_battle_anim(defender, def_item, distance)
-        return bool(attacker_anim and defender_anim)
 
-    return False
+def preload_battle_animations(attacker: UnitObject, item: ItemObject, target: tuple) -> Iterator[None]:
+    """Warm one combatant at a time while the player is choosing a target."""
+    if sys.platform == 'emscripten':
+        # A sheet may still be downloading. Looking at a target should never force a fetch.
+        return
+    main_target, splash = item_system.splash(attacker, item, target)
+    if not main_target or splash:
+        return
+    defender = _animation_defender(attacker, main_target)
+    if not defender:
+        return
+
+    distance = utils.calculate_distance(attacker.position, defender.position) if attacker.position and defender.position else 1
+    battle_animation.preload_battle_anim(attacker, item, distance)
+    yield
+    battle_animation.preload_battle_anim(defender, defender.get_weapon(), distance)
+    yield
+
 
 def engage(attacker: UnitObject, positions: list, main_item: ItemObject, skip: bool = False, script: list = None,
            total_rounds: int = 1, force_animation: bool = False, force_no_animation: bool = False, arena_combat: bool = False):

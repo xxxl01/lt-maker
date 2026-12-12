@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from app.engine.state import State
 
 import logging
+from time import perf_counter_ns
+from app.engine import frame_trace
 
 
 class SimpleStateMachine():
@@ -274,6 +276,9 @@ class StateMachine():
                 repeat_flag = True
         # Draw
         if not repeat_flag:
+            trace = frame_trace.active
+            if trace is not None:
+                draw_start = perf_counter_ns()
             # Handles transparency of states
             idx = -1
             while True:
@@ -284,6 +289,8 @@ class StateMachine():
             while idx <= -1:
                 surf = self.state[idx].draw(surf)
                 idx += 1
+            if trace is not None:
+                trace.draw_ns += perf_counter_ns() - draw_start
         # End
         if self.temp_state and state.processed:
             state.processed = False

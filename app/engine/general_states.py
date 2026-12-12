@@ -3,6 +3,9 @@ from __future__ import annotations
 from typing import Callable, List, Literal, Optional, Tuple
 from collections import OrderedDict, defaultdict
 from enum import Enum
+import sys
+
+from pygame import error as PygameError
 
 from app.constants import TILEWIDTH, TILEHEIGHT, WINWIDTH, WINHEIGHT, TILEX
 from app.data.database.database import DB
@@ -23,11 +26,12 @@ from app.engine import engine, action, menus, image_mods, \
     banner, save, phase, skill_system, item_system, \
     item_funcs, ui_view, base_surf, gui, background, dialog, \
     text_funcs, equations, evaluate, supports
-from app.engine.animations import Animation
+from app.engine.animations import Animation, load_animation_image
 from app.engine.combat import base_combat, interaction
 from app.engine.selection_helper import SelectionHelper
 from app.engine.abilities import ABILITIES, PRIMARY_ABILITIES, OTHER_ABILITIES, TradeAbility, SupplyAbility
 from app.engine.input_manager import get_input_manager
+from app.engine.persistent_records import RECORDS
 from app.engine.fluid_scroll import FluidScroll
 from app.engine.utils import garbage
 from app.utilities import threads, utils
@@ -49,6 +53,8 @@ def get_multi_item_choices(unit: UnitObject, parent_item: ItemObject, weapons: b
 class LoadingState(State):
     name = 'start_level_asset_loading'
     transparent = False
+    # The title transition can draw this state before its first update.
+    anim: Optional[Animation] = None
 
     # For A E S T H E T I C S
     duration = 1000  # How long to wait after we load in everything to actually move to the turn_change state
@@ -84,12 +90,43 @@ class LoadingState(State):
         else:
             self.anim = None
 
+    def preload_opening_backgrounds(self):
+        # Include global level_start events as well as the chapter's own intro.
+        # Leave expressions and animated sequences to the normal on-demand path.
+        for event in DB.events.get(triggers.LevelStart.nid, self.level_nid):
+            for command in DB.events.inspector.get_commands(event.nid):
+                if command.nid != event_commands.ChangeBackground.nid:
+                    continue
+                panorama = RESOURCES.panoramas.get(command.parameters.get('Panorama'))
+                if panorama and panorama.num_frames == 1:
+                    try:
+                        background.preload_still_panorama(panorama)
+                    except (OSError, PygameError):
+                        logging.debug("Could not preload panorama %s", panorama.nid, exc_info=True)
+
     def start_loading(self):
         self.loading_threads = []
+        for nid in ('HitSpark', 'CritSpark'):
+            animation = RESOURCES.animations.get(nid)
+            if animation and animation.full_path:
+                try:
+                    load_animation_image(animation)
+                except (OSError, PygameError):
+                    logging.debug("Could not preload %s", nid, exc_info=True)
+
         # load music used in the level
         if game.level:
             logging.debug("Loading music for level %s" % self.level_nid)
             level_songs = set(game.level.music.values())
+            if sys.platform != 'emscripten':
+                # Import and index event handlers before the first command runs.
+                from app.events.function_catalog import get_catalog
+                get_catalog()
+                self.preload_opening_backgrounds()
+                # On the web an optional song may require a fetch.
+                title_song = RECORDS.get('_music_title_screen') or DB.constants.value('music_main')
+                game_over_song = game.game_vars.get('_music_game_over') or DB.constants.value('music_game_over')
+                level_songs.update(song for song in (title_song, game_over_song) if song)
             inspector = DB.events.inspector
             for music_command in inspector.find_all_calls_of_command(event_commands.Music(), self.level_nid).values():
                 level_songs.add(music_command.parameters.get('Music'))
@@ -2367,6 +2404,8 @@ class CombatTargetingState(MapState):
         self.closing = False
 
         self.pennant = self.build_pennant()
+        self._animation_preload_target = None
+        self._animation_preload = iter(())
 
     def build_pennant(self) -> Optional[banner.Pennant]:
         """The hint scrolled along the bottom of the screen while the player chooses a target, if there is one"""
@@ -2578,9 +2617,16 @@ class CombatTargetingState(MapState):
 
     def update(self):
         super().update()
-        if self.closing and game.ui_view.attack_info_closed():
-            game.state.back()
-            return 'repeat'
+        if self.closing:
+            if game.ui_view.attack_info_closed():
+                game.state.back()
+                return 'repeat'
+        elif not game.state.temp_state and not self.parent_item and self.num_targets == 1:
+            target = game.cursor.position
+            if target != self._animation_preload_target:
+                self._animation_preload_target = target
+                self._animation_preload = interaction.preload_battle_animations(self.cur_unit, self.item, target)
+            next(self._animation_preload, None)
 
     def draw(self, surf):
         surf = super().draw(surf)

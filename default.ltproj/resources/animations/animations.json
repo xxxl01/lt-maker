@@ -217,6 +217,7 @@
     },
     {
         "nid": "MapMiss",
+        "full_text_frame": 9,
         "frame_x": 1,
         "frame_y": 13,
         "num_frames": 13,
@@ -226,6 +227,7 @@
     },
     {
         "nid": "MapNoDamage",
+        "full_text_frame": 8,
         "frame_x": 1,
         "frame_y": 12,
         "num_frames": 12,
@@ -235,6 +237,7 @@
     },
     {
         "nid": "MapGlancingHit",
+        "full_text_frame": 8,
         "frame_x": 1,
         "frame_y": 12,
         "num_frames": 12,
@@ -253,6 +256,7 @@
     },
     {
         "nid": "MissBlue",
+        "full_text_frame": 19,
         "frame_x": 5,
         "frame_y": 4,
         "num_frames": 20,
@@ -262,6 +266,7 @@
     },
     {
         "nid": "MissRed",
+        "full_text_frame": 19,
         "frame_x": 5,
         "frame_y": 4,
         "num_frames": 20,
@@ -271,6 +276,7 @@
     },
     {
         "nid": "MissGreen",
+        "full_text_frame": 19,
         "frame_x": 5,
         "frame_y": 4,
         "num_frames": 20,
@@ -280,6 +286,7 @@
     },
     {
         "nid": "MissPurple",
+        "full_text_frame": 19,
         "frame_x": 5,
         "frame_y": 4,
         "num_frames": 20,
@@ -289,6 +296,7 @@
     },
     {
         "nid": "NoDamageBlue",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -298,6 +306,7 @@
     },
     {
         "nid": "NoDamageRed",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -307,6 +316,7 @@
     },
     {
         "nid": "NoDamageGreen",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -316,6 +326,7 @@
     },
     {
         "nid": "NoDamagePurple",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -325,6 +336,7 @@
     },
     {
         "nid": "GlancingHitBlue",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -334,6 +346,7 @@
     },
     {
         "nid": "GlancingHitRed",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
@@ -343,6 +356,7 @@
     },
     {
         "nid": "GlancingHitGreen",
+        "full_text_frame": 24,
         "frame_x": 5,
         "frame_y": 5,
         "num_frames": 25,
