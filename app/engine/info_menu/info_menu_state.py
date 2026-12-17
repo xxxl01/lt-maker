@@ -925,11 +925,7 @@ class InfoMenuState(State):
         top, left = 104, 12
         surf.blit(battle_surf, (left, top))
         # Populate battle info
-        if ui_localization.uses_simplified_chinese():
-            # The logo is a picture of the English word, so draw the translated one
-            render_text(surf, ['text'], [text_funcs.translate('Equipment')], ['white'], (14, top + 1))
-        else:
-            surf.blit(SPRITES.get('equipment_logo'), (14, top + 4))
+        surf.blit(SPRITES.get('equipment_logo'), (14, top + 4))
         render_text(surf, ['text'], [text_funcs.translate('Rng')], ['yellow'], (78, top))
         rng_desc = text_funcs.translate_and_text_evaluate('Rng_desc', unit=self.unit)
         self.info_graph.register((96 + 78, top, 56, 16), rng_desc, 'equipment')
