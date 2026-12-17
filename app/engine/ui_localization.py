@@ -4,13 +4,24 @@ from pathlib import Path
 
 
 LOCALE_DIR = Path(__file__).with_name('locales')
-SIMPLIFIED_CHINESE_FONT = LOCALE_DIR / 'fusion-pixel' / 'fusion-pixel-12px-proportional-zh_hans.ttf'
+FONT_DIR = LOCALE_DIR / 'fusion-pixel'
+SIMPLIFIED_CHINESE_FONT_12 = FONT_DIR / 'fusion-pixel-12px-proportional-zh_hans.ttf'
+SIMPLIFIED_CHINESE_FONT_10 = FONT_DIR / 'fusion-pixel-10px-monospaced-zh_hans.ttf'
+SIMPLIFIED_CHINESE_FONT = SIMPLIFIED_CHINESE_FONT_12
 
+# Fusion Pixel is a bitmap-designed font: it is only crisp at its native size,
+# and scaling it (e.g. the 12px build at 9-10) distorts the glyphs. So every
+# font is mapped to (ttf, native size): small UI labels use the 10px build at
+# 10, dialogue/large text use the 12px build at 12.
 # These fonts use palettes and draw prose or UI labels. Numeric and icon
 # fonts keep their project-defined glyph coverage.
-SIMPLIFIED_CHINESE_FONT_SIZES = {
-    'bconvo': 12, 'chapter': 12, 'convo': 12, 'iconvo': 12, 'info': 12,
-    'narrow': 9, 'nconvo': 12, 'rank': 12, 'short': 8, 'small': 10, 'text': 10,
+SIMPLIFIED_CHINESE_FONTS = {
+    'bconvo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'chapter': (SIMPLIFIED_CHINESE_FONT_12, 12),
+    'convo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'iconvo': (SIMPLIFIED_CHINESE_FONT_12, 12),
+    'nconvo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'rank': (SIMPLIFIED_CHINESE_FONT_12, 12),
+    'info': (SIMPLIFIED_CHINESE_FONT_10, 10), 'narrow': (SIMPLIFIED_CHINESE_FONT_10, 10),
+    'short': (SIMPLIFIED_CHINESE_FONT_10, 10), 'small': (SIMPLIFIED_CHINESE_FONT_10, 10),
+    'text': (SIMPLIFIED_CHINESE_FONT_10, 10),
 }
 
 

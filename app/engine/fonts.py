@@ -22,15 +22,16 @@ def load_fonts(headless: bool = False):
     global FONT
     global NORMAL_FONT_COLORS
     FONT.clear()
-    shared_sizes = ui_localization.SIMPLIFIED_CHINESE_FONT_SIZES if ui_localization.uses_simplified_chinese() else {}
-    shared_fonts: Dict[int, pygame.font.Font] = {}
+    shared_specs = ui_localization.SIMPLIFIED_CHINESE_FONTS if ui_localization.uses_simplified_chinese() else {}
+    shared_fonts: Dict[tuple, pygame.font.Font] = {}
     for font in RESOURCES.fonts.values():
         fallback = None
-        size = shared_sizes.get(font.nid)
-        if size and not font.fallback_ttf:
-            if size not in shared_fonts:
-                shared_fonts[size] = pygame.font.Font(str(ui_localization.SIMPLIFIED_CHINESE_FONT), size)
-            fallback = shared_fonts[size]
+        spec = shared_specs.get(font.nid)
+        if spec and not font.fallback_ttf:
+            path, size = spec
+            if (path, size) not in shared_fonts:
+                shared_fonts[(path, size)] = pygame.font.Font(str(path), size)
+            fallback = shared_fonts[(path, size)]
         bmp_font = bmpfont.BmpFont(font, headless=headless, fallback=fallback)
         FONT[font.nid] = bmp_font
         for color_name in font.palettes:
