@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Captain Falls",
+        "trigger": "unit_death",
+        "level_nid": "Franz_Relief",
+        "condition": "unit.nid == 'ReedwaterCaptain'",
+        "commands": [],
+        "only_once": true,
+        "priority": 20,
+        "_source": [
+            "change_objective_simple;Light Beacon",
+            "move_cursor;8,1",
+            "add_portrait;Franz;Left",
+            "speak;Franz;The watchpost is clear. I'll get the fire going.",
+            "remove_portrait;Franz",
+            "move_cursor;Franz"
+        ],
+        "nid": "Franz_Relief Captain Falls"
+    }
+]

@@ -268,10 +268,12 @@ class TileMapModel(ResourceCollectionModel):
     def create_new(self):
         new_nid = str_utils.get_next_name('New Tilemap', self._data.keys())
         new_tilemap = TileMapPrefab(new_nid)
+        # Make it part of the project before the map window can save it.
+        RESOURCES.tilemaps.append(new_tilemap)
+        HISTORY.commit(origin=self.window)
         map_editor = MapEditor(self.window, new_tilemap)
         map_editor.exec_()
         create_tilemap_pixmap(new_tilemap)
-        RESOURCES.tilemaps.append(new_tilemap)
         self.layoutChanged.emit()
 
     def delete(self, idx):

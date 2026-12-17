@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 import os, sys
@@ -16,17 +17,20 @@ from app.data.serialization.versions import CURRENT_SERIALIZATION_VERSION
 from app.utilities.system_info import is_editor_engine_built_version
 
 def main(name: str = 'testing_proj'):
+    run_project(Path(name + '.ltproj'))
+
+def run_project(project_dir: Path):
     # Translation currently unused within engine proper
     # If you need to use translation, remember to copy the locale folder to your build.
     # from app.editor.editor_locale import init_locale
     # init_locale()
-    if not os.path.exists(name + '.ltproj'):
-        raise ValueError("Could not locate LT project %s" % (name + '.ltproj'))
-    metadata = dataclass_from_dict(Metadata, json.loads(Path(name + '.ltproj', 'metadata.json').read_text()))
+    if not project_dir.is_dir():
+        raise ValueError("Could not locate LT project %s" % project_dir)
+    metadata = dataclass_from_dict(Metadata, json.loads((project_dir / 'metadata.json').read_text()))
     if metadata.has_fatal_errors:
         raise ValueError("Fatal errors detected in game. If you are the developer, please validate and then save your game data before proceeding. Aborting launch.")
-    RESOURCES.load(name + '.ltproj', CURRENT_SERIALIZATION_VERSION)
-    DB.load(name + '.ltproj', CURRENT_SERIALIZATION_VERSION)
+    RESOURCES.load(project_dir, CURRENT_SERIALIZATION_VERSION)
+    DB.load(project_dir, CURRENT_SERIALIZATION_VERSION)
     title = DB.constants.value('title')
     driver.start(title)
     game = game_state.start_game()
@@ -68,6 +72,15 @@ def find_and_run_project():
 if __name__ == '__main__':
     import logging, traceback
     from app import lt_log
+
+    parser = argparse.ArgumentParser(description='Play a Lex Talionis project')
+    parser.add_argument('--project', type=Path, help='path to an existing .ltproj folder')
+    args = parser.parse_args()
+    if args.project is not None:
+        args.project = args.project.expanduser()
+        if args.project.suffix.lower() != '.ltproj' or not (args.project / 'metadata.json').is_file():
+            parser.error('--project must point to an existing .ltproj folder: %s' % args.project)
+
     success = lt_log.create_logger()
     if not success:
         engine.terminate()
@@ -77,9 +90,10 @@ if __name__ == '__main__':
         source_generator.generate_all()
 
     try:
-        find_and_run_project()
-        # main('lion_throne')
-        # test_play('sacred_stones')
+        if args.project is None:
+            find_and_run_project()
+        else:
+            run_project(args.project)
     except Exception as e:
         logging.exception(e)
         inform_error()

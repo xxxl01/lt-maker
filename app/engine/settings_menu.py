@@ -8,6 +8,24 @@ from app.engine.game_menus import menu_options
 from app.engine import text_funcs, image_mods, \
     gui, base_surf, help_menu, engine, menus, joy_bindings
 
+VALUE_LEFT = 112
+VALUE_RIGHT = 216
+VALUE_WIDTH = VALUE_RIGHT - VALUE_LEFT
+INLINE_GAP = '    '
+
+
+def fit_text(text, font_name, max_width):
+    font = FONT[font_name]
+    if font.width(text) <= max_width:
+        return font, text
+    font = FONT.get(font_name.replace('text', 'narrow', 1), font)
+    if font.width(text) <= max_width:
+        return font, text
+    while text and font.width(text + '...') > max_width:
+        text = text[:-1]
+    return font, text + '...' if text else ''
+
+
 class ControlOption(menu_options.BasicOption):
     def __init__(self, idx, name, icon):
         self.idx = idx
@@ -82,6 +100,11 @@ class ConfigOption(menu_options.BasicOption):
     def get_value(self):
         return cf.SETTINGS[self.name]
 
+    def draw_label(self, surf, x, y):
+        surf.blit(self.icon, (x + 16, y))
+        font, text = fit_text(self.display_name, 'text', VALUE_LEFT - 36)
+        font.blit(text, surf, (x + 32, y))
+
     def move_left(self):
         value = self.get_value()
         if value in self.values:
@@ -120,9 +143,7 @@ class SliderOption(ConfigOption):
 
     def draw(self, surf, x, y, active=False):
         self.counter = (self.counter + 1) % len(self.anim)
-        surf.blit(self.icon, (x + 16, y))
-        name_font = 'text'
-        FONT[name_font].blit(self.display_name, surf, (x + 32, y))
+        self.draw_label(surf, x, y)
         slider_bar = SPRITES.get('health_bar_bg')
         if not slider_bar:
             return
@@ -169,18 +190,15 @@ class ChoiceOption(ConfigOption):
         self.right_arrow.pulse()
 
     def draw(self, surf, x, y, active=False):
-        surf.blit(self.icon, (x + 16, y))
-        name_font = FONT['text']
-        name_font.blit(self.display_name, surf, (x + 32, y))
-        value_font = FONT['text-blue']
-        value = cf.SETTINGS[self.name]
-        display_value = text_funcs.translate(value)
-        value_font.blit_center(display_value, surf, (x + 164, y))
+        self.draw_label(surf, x, y)
+        display_value = text_funcs.translate(self.get_value())
+        font, text = fit_text(display_value, 'text-blue', VALUE_WIDTH - 28)
+        font.blit_center(text, surf, (x + (VALUE_LEFT + VALUE_RIGHT)//2, y))
         self.draw_side_arrows(surf, x, y, active)
 
     def draw_side_arrows(self, surf, x, y, active):
-        self.left_arrow.x = x + 112
-        self.right_arrow.x = x + 216 - 8 # To account for right
+        self.left_arrow.x = x + VALUE_LEFT
+        self.right_arrow.x = x + VALUE_RIGHT - 12  # Space for the arrow's outward pulse
         self.left_arrow.y = self.right_arrow.y = y
         self.left_arrow.draw(surf)
         self.right_arrow.draw(surf)
@@ -190,10 +208,8 @@ class SimpleOption(ConfigOption):
         return str(cf.SETTINGS[self.name])
 
     def draw(self, surf, x, y, active=False):
-        surf.blit(self.icon, (x + 16, y))
-        name_font = FONT['text']
-        name_font.blit(self.display_name, surf, (x + 32, y))
-        value = str(cf.SETTINGS[self.name])
+        self.draw_label(surf, x, y)
+        value = self.get_value()
 
         running_width = 0
         for choice in self.values:
@@ -201,10 +217,9 @@ class SimpleOption(ConfigOption):
                 font = FONT['text-blue']
             else:
                 font = FONT['text-grey']
-            text = text_funcs.translate(choice) + '    '
-            font.blit(text, surf, (x + 112 + running_width, y))
-            width = font.width(text)
-            running_width += width
+            text = text_funcs.translate(choice)
+            font.blit(text, surf, (x + VALUE_LEFT + running_width, y))
+            running_width += font.width(text + INLINE_GAP)
 
 class ScreenSizeOption(SliderOption):
     def get_value(self):
@@ -251,9 +266,7 @@ class BoolOption(ConfigOption):
             cf.SETTINGS[self.name] = 1
 
     def draw(self, surf, x, y, active=False):
-        surf.blit(self.icon, (x + 16, y))
-        name_font = FONT['text']
-        name_font.blit(self.display_name, surf, (x + 32, y))
+        self.draw_label(surf, x, y)
         value = cf.SETTINGS[self.name]
 
         if value:
@@ -294,6 +307,16 @@ class Controls(menus.Simple):
 
     def get_topleft(self):
         return ((WINWIDTH - self.get_menu_width()) // 2, self.top)
+
+    def scroll_rows(self, rows):
+        target = utils.clamp(self.scroll + rows, 0, max(0, len(self.options) - self.limit))
+        if target == self.scroll:
+            return
+        self.scroll = target
+        visible = [option.idx for option in self.options[target:target + self.limit] if not option.ignore]
+        if visible:
+            self.current_index = min(visible, key=lambda idx: abs(idx - self.current_index))
+        self.cursor.y_offset = 0
 
     def draw(self, surf, get_input=False):
         topleft = self.get_topleft()
@@ -368,7 +391,8 @@ class Config(Controls):
             elif isinstance(option[1][0], int) or isinstance(option[1][0], float):
                 option = SliderOption(idx, option[0], option[1], self.icons[idx])
             else:  # Is a list of text options or bool
-                if len(' '.join([text_funcs.translate(o) for o in option[1]])) > 16:  # Long list
+                choices = INLINE_GAP.join(text_funcs.translate(value) for value in option[1])
+                if FONT['text'].width(choices) > VALUE_WIDTH:
                     option = ChoiceOption(idx, option[0], option[1], self.icons[idx])
                 else:  # Short list
                     option = SimpleOption(idx, option[0], option[1], self.icons[idx])

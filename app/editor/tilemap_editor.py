@@ -6,7 +6,7 @@ from enum import IntEnum
 from PyQt5.QtWidgets import QSplitter, QFrame, QVBoxLayout, QDialogButtonBox, \
     QToolBar, QTabBar, QWidget, QDialog, QGroupBox, QFormLayout, QSpinBox, QAction, \
     QGraphicsView, QGraphicsScene, QAbstractItemView, QActionGroup, \
-    QDesktopWidget, QFileDialog, QMessageBox, QHBoxLayout, QApplication
+    QDesktopWidget, QFileDialog, QMessageBox, QHBoxLayout, QApplication, QTabWidget
 from PyQt5.QtCore import Qt, QRect, QDateTime
 from PyQt5.QtGui import QImage, QPainter, QPixmap, QIcon, QColor, QPen, QBrush
 from app import dark_theme
@@ -17,6 +17,7 @@ from app.data.resources.tiles import LayerGrid
 from app.data.database.database import DB
 
 from app.editor.tile_editor import autotiles
+from app.editor.tile_editor.edge_candidates import EdgeCandidatePanel
 from app.editor.icon_editor.icon_view import IconView
 from app.editor.terrain_painter_menu import TerrainPainterMenu
 from app.editor.base_database_gui import ResourceCollectionModel
@@ -25,6 +26,7 @@ from app.editor.edit_history import HISTORY, EditSession, UndoFailed
 from app.editor.file_manager.staging import STAGING
 from app.extensions.custom_gui import ResourceListView, Dialog, PropertyBox
 from app.extensions.tiled_view import DraggableTileImageView
+from app.extensions.map_navigation import MapNavigationMixin
 
 from app.editor.settings import MainSettingsController
 from app.editor.undo_keys import set_undo_shortcuts
@@ -81,8 +83,9 @@ class PaintTool(IntEnum):
     Brush = 1
     Fill = 2
     Erase = 3
+    Candidates = 4
 
-class MapEditorView(DraggableTileImageView):
+class MapEditorView(MapNavigationMixin, DraggableTileImageView):
     def __init__(self, parent=None):
         super().__init__(parent)
 
@@ -144,7 +147,16 @@ class MapEditorView(DraggableTileImageView):
                 painter.drawLine(0, y * TILEHEIGHT, self.tilemap.width * TILEWIDTH, y * TILEHEIGHT)
 
         # Draw cursor...
-        if not self.window.terrain_mode:
+        if self.window.current_tool == PaintTool.Candidates:
+            panel = self.window.candidate_panel
+            if panel.reference_pos is not None:
+                painter.setPen(QPen(QColor('#43e5d0'), 2))
+                x, y = panel.reference_pos
+                painter.drawRect(x * TILEWIDTH, y * TILEHEIGHT, TILEWIDTH - 1, TILEHEIGHT - 1)
+                x, y = panel.target_pos()
+                painter.setPen(QPen(QColor('#ffd45c'), 2, Qt.DashLine))
+                painter.drawRect(x * TILEWIDTH, y * TILEHEIGHT, TILEWIDTH - 1, TILEHEIGHT - 1)
+        elif not self.window.terrain_mode:
             if self.right_selecting:
                 # Currently holding down right click and selecting area
                 self.draw_selection(painter)
@@ -489,7 +501,13 @@ class MapEditorView(DraggableTileImageView):
             int(scene_pos.y() // TILEHEIGHT)
 
         if event.button() == Qt.LeftButton:
-            if self.window.current_tool == PaintTool.Brush:
+            if self.window.current_tool == PaintTool.Candidates:
+                if self.tilemap.check_bounds(tile_pos):
+                    self.window.candidate_panel.inspect(tile_pos)
+                    self.window.resource_tabs.setCurrentWidget(self.window.candidate_panel)
+                    self.update_view()
+                return
+            elif self.window.current_tool == PaintTool.Brush:
                 if self.window.terrain_mode:
                     self.paint_terrain(tile_pos)
                 else:
@@ -552,6 +570,9 @@ class MapEditorView(DraggableTileImageView):
             int(scene_pos.y() // TILEHEIGHT)
         self.current_mouse_position = tile_pos
 
+        if self.window.current_tool == PaintTool.Candidates:
+            return
+
         if self.window.current_tool == PaintTool.Brush:
             if event.button() == Qt.LeftButton:
                 self.left_selecting = False
@@ -599,6 +620,10 @@ class MapEditor(QDialog):
         self.layer_menu = LayerMenu(self, self.current)
         self.view = MapEditorView(self)
         self.view.set_current(current)
+        self.candidate_panel = EdgeCandidatePanel(self)
+        self.resource_tabs = QTabWidget(self)
+        self.resource_tabs.addTab(self.tileset_menu, '素材')
+        self.resource_tabs.addTab(self.candidate_panel, '候选块')
 
         self.create_actions()
         self.create_toolbar()
@@ -607,7 +632,9 @@ class MapEditor(QDialog):
         right_splitter.setOrientation(Qt.Vertical)
         right_splitter.setChildrenCollapsible(False)
         right_splitter.addWidget(self.layer_menu)
-        right_splitter.addWidget(self.tileset_menu)
+        right_splitter.addWidget(self.resource_tabs)
+        right_splitter.setStretchFactor(0, 1)
+        right_splitter.setStretchFactor(1, 4)
 
         self.main_splitter = QSplitter(self)
         self.main_splitter.setChildrenCollapsible(False)
@@ -640,9 +667,12 @@ class MapEditor(QDialog):
         self.layout.addWidget(self.main_splitter)
 
         # Like every editor window, it keeps its edits, which undo takes back
-        self.buttonbox = QDialogButtonBox(QDialogButtonBox.Close, Qt.Horizontal, self)
+        self.buttonbox = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Close, Qt.Horizontal, self)
         self.layout.addWidget(self.buttonbox)
         self.buttonbox.rejected.connect(self.reject)
+        self.buttonbox.button(QDialogButtonBox.Save).clicked.connect(self.save_project)
+        self.buttonbox.button(QDialogButtonBox.Save).setEnabled(self.save_action.isEnabled())
+        self.buttonbox.button(QDialogButtonBox.Save).setToolTip(self.save_action.toolTip())
 
         self.check_brush()
 
@@ -656,12 +686,27 @@ class MapEditor(QDialog):
 
         self.view.update_view()
 
+        self.resource_tabs.currentChanged.connect(self.on_resource_tab_changed)
+
     def subscribe_terrain_mode(self, callback: callable):
         self.terrain_mode_subscribers.append(callback)
+
+    def on_resource_tab_changed(self, idx):
+        if self.resource_tabs.currentWidget() is self.candidate_panel:
+            if self.current_tool != PaintTool.Candidates:
+                self.candidates_action.trigger()
+        elif self.current_tool == PaintTool.Candidates:
+            self.check_brush()
+            self.view.update_view()
 
     def create_actions(self):
         theme = dark_theme.get_theme()
         icon_folder = theme.icon_dir()
+
+        self.save_action = QAction("Save Project", self, shortcut="Ctrl+S", triggered=self.save_project)
+        self.save_action.setToolTip("Save the project, including this map (Ctrl+S)")
+        self.save_action.setEnabled(self.project_editor() is not None)
+        self.addAction(self.save_action)
 
         paint_group = QActionGroup(self)
         self.brush_action = QAction(QIcon(f"{icon_folder}/brush.png"), "&Brush", self, shortcut="B", triggered=self.set_brush)
@@ -673,6 +718,10 @@ class MapEditor(QDialog):
         self.erase_action = QAction(QIcon(f"{icon_folder}/eraser.png"), "&Erase", self, shortcut="E", triggered=self.set_erase)
         self.erase_action.setCheckable(True)
         paint_group.addAction(self.erase_action)
+        self.candidates_action = QAction('候选块', self, shortcut='N', triggered=self.set_candidates)
+        self.candidates_action.setCheckable(True)
+        self.candidates_action.setToolTip('点击地图格子，寻找上、下、左、右的去重候选块 (N)')
+        paint_group.addAction(self.candidates_action)
         self.resize_action = QAction(QIcon(f"{icon_folder}/resize.png"), "&Resize", self, shortcut="R", triggered=self.resize_map)
 
         self.terrain_action = QAction(QIcon(f"{icon_folder}/terrain.png"), "&Terrain Mode", self, shortcut="T", triggered=self.terrain_mode_toggle)
@@ -715,11 +764,26 @@ class MapEditor(QDialog):
         self.tileset_menu.reset_selection()
         self.current_tool = PaintTool.Erase
 
+    def set_candidates(self, val):
+        if not val:
+            return
+        if self.terrain_mode:
+            self.terrain_action.setChecked(False)
+            self.terrain_mode_toggle(False)
+        self.current_tool = PaintTool.Candidates
+        self.view.left_selecting = False
+        self.view.right_selecting = False
+        self.view.right_selection.clear()
+        self.resource_tabs.setCurrentWidget(self.candidate_panel)
+        self.candidate_panel.refresh()
+        self.view.update_view()
+
     def create_toolbar(self):
         self.toolbar = QToolBar(self)
         self.toolbar.addAction(self.brush_action)
         self.toolbar.addAction(self.paint_action)
         self.toolbar.addAction(self.erase_action)
+        self.toolbar.addAction(self.candidates_action)
         self.toolbar.addAction(self.resize_action)
         self.toolbar.addAction(self.terrain_action)
         self.toolbar.addAction(self.undo_action)
@@ -735,6 +799,8 @@ class MapEditor(QDialog):
         self.autotile_fps_box.edit.setValue(current.autotile_fps)
         self.layer_menu.set_current(current)
         self.tileset_menu.set_current(current)
+        self.candidate_panel.reference_pos = None
+        self.candidate_panel.refresh()
         self.view.update_view()
 
     def resize_map(self):
@@ -742,6 +808,8 @@ class MapEditor(QDialog):
         self.commit_edit()
 
     def terrain_mode_toggle(self, val):
+        if val and self.current_tool == PaintTool.Candidates:
+            self.check_brush()
         old_val = self.terrain_mode
         self.terrain_mode = val
         if self.terrain_mode:
@@ -779,10 +847,32 @@ class MapEditor(QDialog):
 
     def update_view(self):
         self.view.update_view()
+        if self.current_tool == PaintTool.Candidates:
+            self.candidate_panel.refresh()
 
     def commit_edit(self):
         """Records the edit just made as an undo step of its own"""
         HISTORY.commit(origin=self)
+
+    def project_editor(self):
+        parent = self.parentWidget()
+        while parent is not None:
+            if hasattr(parent, 'project_save_load_handler'):
+                return parent
+            parent = parent.parentWidget()
+        return None
+
+    def save_project(self):
+        editor = self.project_editor()
+        if editor is None:
+            return
+        focused = QApplication.focusWidget()
+        if focused is not None and self.isAncestorOf(focused):
+            focused.clearFocus()
+        self.view.left_selecting = False
+        self.commit_edit()
+        editor.save()
+        self.activateWindow()
 
     def undo(self):
         self.commit_edit()
@@ -813,6 +903,7 @@ class MapEditor(QDialog):
         self.autotile_fps_box.edit.blockSignals(True)
         self.autotile_fps_box.edit.setValue(self.current.autotile_fps)
         self.autotile_fps_box.edit.blockSignals(False)
+        self.candidate_panel.refresh()
         self.view.update_view()
 
     def reset_terrain(self):
@@ -1251,7 +1342,7 @@ class TileSetMenu(QWidget):
 
     def new(self):
         from app.editor.tile_editor import tile_tab
-        res, ok = tile_tab.get_tilesets()
+        res, ok = tile_tab.get_tilesets(self)
         if res and ok:
             nid = res.nid
             self.current.tilesets.append(nid)

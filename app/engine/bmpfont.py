@@ -53,7 +53,7 @@ class FallbackFont():
         else:
             surf = self._make_surface((text_width, self.height))
             surf.blit(self.font.render(c, False, color), (0, 0))
-        return surf, text_width
+        return surf, self.char_width(c)
 
 class BmpFont():
     """Bitmap font renderer backed by a sprite sheet PNG.
@@ -65,12 +65,13 @@ class BmpFont():
             convert_alpha() and the sprite sheet is loaded without conversion.
             Must be True when no pygame display has been initialised (e.g. editor
             previews). Defaults to False for normal in-game use.
+        fallback: Shared font used when the project has no TTF for this font.
 
     Everything but default_color is fixed once loaded: the font's colors
     (see with_default_color) share this font's sheets and glyph caches, so
     changing them for one changes them for all.
     """
-    def __init__(self, font_info: Font, headless: bool = False):
+    def __init__(self, font_info: Font, headless: bool = False, fallback: Optional[pygame.font.Font] = None):
         self.png_path = font_info.image_path()
 
         self.font_info = font_info
@@ -78,9 +79,12 @@ class BmpFont():
         # previews, tests); the font itself can also opt in for its own sake
         headless = headless or self.font_info.headless
         self.fallback_font = None
-        if self.font_info.ttf_path():
+        fallback_path = font_info.ttf_path()
+        if fallback_path:
+            fallback = pygame.font.Font(fallback_path, font_info.fallback_size)
+        if fallback is not None:
             self.fallback_font = FallbackFont(
-                pygame.font.Font(self.font_info.ttf_path(), font_info.fallback_size),
+                fallback,
                 font_info.font_index.char_height,
                 font_info.outline_font,
                 headless=headless,
@@ -110,7 +114,7 @@ class BmpFont():
         # by one of this font's colors serves all of them
         self._char_widths: Dict[str, int] = {}
         self._chars: Dict[Tuple[str, str], Tuple[engine.Surface, int]] = {}
-        self._stacked_chars: Dict[Tuple[str, str], Tuple[engine.Surface, engine.Surface, int]] = {}
+        self._stacked_chars: Dict[Tuple[str, str], Tuple[engine.Surface, Optional[engine.Surface], int]] = {}
 
     def with_default_color(self, color: str) -> 'BmpFont':
         """This font, writing in color when given none. It shares this font's
@@ -181,21 +185,30 @@ class BmpFont():
             c_info = self.chartable[c]
             cx, cy, cwidth = c_info.x, c_info.y, c_info.char_width
         elif self.fallback_font:
-            return self.fallback_font.render_char(c, tuple(self.font_info.primary_color(color)), tuple(self.font_info.secondary_color(color)))
+            return self._render_fallback(c, color)
         else:
             cx, cy, cwidth = 0, 0, 8
         base_surf = self.surfaces.get(color, self.surfaces[self.default_color])
         char_surf = engine.subsurface(base_surf, (cx, cy, self._width, self.height))
         return (char_surf, cwidth)
 
-    def _get_stacked_char_from_surf(self, c: str, color: str = None) -> Tuple[engine.Surface, engine.Surface, int]:
+    def _render_fallback(self, c: str, color: str) -> Tuple[engine.Surface, int]:
+        palette = self.font_info.palettes.get(color) or self.font_info.palettes.get(self.default_color)
+        primary = tuple(palette[0]) if palette else (255, 255, 255)
+        secondary = tuple(palette[1]) if palette and len(palette) > 1 else primary
+        return self.fallback_font.render_char(c, primary, secondary)
+
+    def _get_stacked_char_from_surf(self, c: str, color: str = None) -> Tuple[engine.Surface, Optional[engine.Surface], int]:
         key = (c, color or self.default_color)
         if key not in self._stacked_chars:
             self._stacked_chars[key] = self._make_stacked_char(*key)
         return self._stacked_chars[key]
 
-    def _make_stacked_char(self, c: str, color: str) -> Tuple[engine.Surface, engine.Surface, int]:
+    def _make_stacked_char(self, c: str, color: str) -> Tuple[engine.Surface, Optional[engine.Surface], int]:
         if c not in self.chartable:
+            if self.fallback_font:
+                char_surf, char_width = self._render_fallback(c, color)
+                return char_surf, None, char_width
             cx, cy, cwidth = 0, 0, 8
         else:
             c_info = self.chartable[c]
@@ -217,7 +230,8 @@ class BmpFont():
         def stacked_render(left, top, string: str, bcolor):
             for c in string:
                 highsurf, lowsurf, char_width = self._get_stacked_char_from_surf(c, bcolor)
-                engine.blit(surf, lowsurf, (left, top))
+                if lowsurf is not None:
+                    engine.blit(surf, lowsurf, (left, top))
                 engine.blit(surf, highsurf, (left, top))
                 left += char_width + self.space_offset
 

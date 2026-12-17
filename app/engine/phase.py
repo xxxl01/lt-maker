@@ -1,4 +1,5 @@
 import math
+from pathlib import Path
 
 from app.constants import WINWIDTH, WINHEIGHT
 from app.data.database.database import DB
@@ -9,7 +10,8 @@ from app.utilities.typing import NID
 
 from app.engine.sound import get_sound_thread
 from app.engine import config as cf
-from app.engine import engine, image_mods
+from app.engine import engine, image_mods, text_funcs, ui_localization
+from app.engine.fonts import FONT
 from app.engine.game_state import game
 
 import logging
@@ -122,6 +124,10 @@ class PhaseIn():
     t_display = t_begin + t_main + t_end
     black_squares = SPRITES.get('phase_transition')
     transition_space = engine.create_surface((WINWIDTH, WINHEIGHT//2 - 16), transparent=True)
+    phase_labels = {
+        'player': 'Player Phase', 'enemy': 'Enemy Phase',
+        'enemy2': 'Enemy 2 Phase', 'other': 'Other Phase',
+    }
 
     def __init__(self, name):
         self.name = name
@@ -150,7 +156,19 @@ class PhaseIn():
             for name in (sprite_name + '_' + color, sprite_name):
                 if name in SPRITES:
                     self.image = SPRITES.get(name)
+                    sprite_path = SPRITES[name].full_path
+                    if (sprite_path and Path(sprite_path).parts[:1] == ('sprites',)
+                            and ui_localization.uses_simplified_chinese()):
+                        self.image = self._localized_banner(team_nid, color)
                     return
+
+    def _localized_banner(self, team_nid: NID, color: str) -> engine.Surface:
+        text = text_funcs.translate(self.phase_labels.get(team_nid, 'Other Phase'))
+        font = FONT.get('text-' + color, FONT['text'])
+        width = max(1, font.width(text))
+        banner = engine.create_surface((width, font.height), transparent=True)
+        font.blit(text, banner)
+        return engine.transform_scale(banner, (min(WINWIDTH, width * 2), font.height * 2))
         
     def update(self):
         return engine.get_time() - self.starting_time >= self.t_display

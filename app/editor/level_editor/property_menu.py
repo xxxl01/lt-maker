@@ -263,7 +263,7 @@ class PropertiesMenu(QWidget):
             group.positions = {k: v for k, v in group.positions.items() if v[0] < tilemap.width and v[1] < tilemap.height}
 
     def select_tilemap(self):
-        res, ok = tile_tab.get_tilemaps()
+        res, ok = tile_tab.get_tilemaps(self)
         if ok and res:
             nid = res.nid
             self.current.tilemap = nid
@@ -271,7 +271,7 @@ class PropertiesMenu(QWidget):
             self.state_manager.change_and_broadcast('ui_refresh_signal', None)
 
     def select_bg_tilemap(self):
-        res, ok = tile_tab.get_tilemaps()
+        res, ok = tile_tab.get_tilemaps(self)
         if ok and res:
             nid = res.nid
             self.current.bg_tilemap = nid

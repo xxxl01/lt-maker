@@ -6,6 +6,9 @@ __pycache__
 test.ltproj
 test_output/
 
+# Local game project
+my_game.ltproj/
+
 # Save States
 saves/*.p
 saves/*.pmeta

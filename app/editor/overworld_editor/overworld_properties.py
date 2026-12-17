@@ -102,7 +102,7 @@ class OverworldPropertiesMenu(QWidget):
         self.state_manager.change_and_broadcast('ui_refresh_signal', None)
 
     def select_tilemap(self):
-        res, ok = tile_tab.get_tilemaps()
+        res, ok = tile_tab.get_tilemaps(self)
         if ok:
             nid = res.nid
             self.current.tilemap = nid

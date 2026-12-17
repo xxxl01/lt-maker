@@ -1,0 +1,24 @@
+[
+    {
+        "name": "Gilliam Arrives",
+        "trigger": "turn_change",
+        "level_nid": "Franz_Relief",
+        "condition": "game.turncount == 2",
+        "commands": [],
+        "only_once": true,
+        "priority": 20,
+        "_source": [
+            "add_unit;Gilliam;2,9;fade;closest",
+            "move_cursor;Gilliam",
+            "add_portrait;Gilliam;Right;no_block",
+            "add_portrait;Franz;Left",
+            "speak;Gilliam;Rider! Gilliam, Frelia's Eastern Watch. I saw those men break ranks to chase you.",
+            "speak;Franz;Franz, of Renais. Princess Eirika needs aid. Can we get word to the rest of your watch?",
+            "speak;Gilliam;We can, if that beacon goes up. Let me draw the guards to the bridge. Use the other crossing if you see an opening.",
+            "remove_portrait;Gilliam;no_block",
+            "remove_portrait;Franz",
+            "move_cursor;Franz"
+        ],
+        "nid": "Franz_Relief Gilliam Arrives"
+    }
+]

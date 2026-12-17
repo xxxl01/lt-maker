@@ -1,9 +1,24 @@
 import unittest
+from unittest.mock import patch
+
+import pygame
 
 from app.tests.engine_harness import EngineTestCase
 
 
-class SettingsMenuTests(EngineTestCase):
+class SettingsMenuTestCase(EngineTestCase):
+    def setUp(self):
+        super().setUp()
+        self.load_fonts()
+
+    @staticmethod
+    def load_fonts():
+        from app.engine import fonts
+        pygame.font.init()
+        fonts.load_fonts(headless=True)
+
+
+class SettingsMenuTests(SettingsMenuTestCase):
     def setUp(self) -> None:
         # Importing settings reads sprites at module level, which EngineTestCase loads
         super().setUp()
@@ -26,6 +41,54 @@ class SettingsMenuTests(EngineTestCase):
         self.cf.SETTINGS['sound_volume'] = 1
         self.assertFalse(self.menu.move_right())
 
+    def test_chinese_animation_choices_use_a_picker_when_they_exceed_the_row(self):
+        from app.data.database.database import DB
+        from app.engine import settings, settings_menu
+
+        DB.constants.get('game_ui_language').set_value('zh_CN')
+        self.addCleanup(self.reset_language)
+        self.load_fonts()
+        config_options = [(c[0], c[1]) for c in settings.config]
+        menu = settings_menu.Config(None, config_options, 'menu_bg_base', settings.config_icons)
+        self.assertIsInstance(menu.options[0], settings_menu.ChoiceOption)
+
+    def reset_language(self):
+        from app.data.database.database import DB
+        DB.constants.get('game_ui_language').set_value('en_US')
+        self.load_fonts()
+
+    def test_wheel_scrolls_settings_with_map_mouse_disabled(self):
+        from app.engine import engine, settings
+        from app.engine.input_manager import get_input_manager
+
+        self.cf.SETTINGS['mouse'] = 0
+        state = settings.SettingsMenuState('settings_menu')
+        state.start()
+        menu = state.current_menu
+        input_manager = get_input_manager()
+        position = (120, 64)
+
+        def send(*events):
+            with patch.object(engine, 'get_screen_size', return_value=(240, 160)):
+                state.take_input(input_manager.process_input(events))
+
+        send(pygame.event.Event(engine.MOUSEWHEEL, y=-1, pos=position),
+             pygame.event.Event(engine.MOUSEBUTTONDOWN, button=5, pos=position))
+        self.assertEqual(state.state, 'menu')
+        self.assertEqual(menu.scroll, 1)
+        self.assertEqual(menu.current_index, 1)
+
+        send(pygame.event.Event(engine.MOUSEWHEEL, y=-100, pos=position))
+        self.assertEqual(menu.scroll + menu.limit, len(menu.options))
+        self.assertIn(len(menu.options) - 1, menu.get_rects()[0])
+
+        send(pygame.event.Event(engine.MOUSEWHEEL, y=100, pos=(120, 8)))
+        self.assertEqual(menu.scroll + menu.limit, len(menu.options))
+        send(pygame.event.Event(engine.MOUSEBUTTONDOWN, button=4, pos=position))
+        self.assertEqual(menu.scroll + menu.limit, len(menu.options) - 1)
+        send(pygame.event.Event(engine.MOUSEWHEEL, y=100, pos=position))
+        self.assertEqual(menu.scroll, 0)
+
 
 class FakePad():
     def __init__(self):
@@ -39,7 +102,7 @@ class FakePad():
         self.calls.append('stop')
 
 
-class RumbleOptionTests(EngineTestCase):
+class RumbleOptionTests(SettingsMenuTestCase):
     def setUp(self) -> None:
         super().setUp()
         from app.engine import config as cf, settings, settings_menu

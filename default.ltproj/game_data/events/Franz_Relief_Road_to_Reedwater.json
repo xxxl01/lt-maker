@@ -1,0 +1,24 @@
+[
+    {
+        "name": "Road to Reedwater",
+        "trigger": "level_start",
+        "level_nid": "Franz_Relief",
+        "condition": "True",
+        "commands": [],
+        "only_once": true,
+        "priority": 20,
+        "_source": [
+            "chapter_title",
+            "move_cursor;8,1",
+            "disp_cursor;1",
+            "wait;550",
+            "disp_cursor;0",
+            "move_cursor;Franz",
+            "add_portrait;Franz;Left",
+            "speak;Franz;The border watch said to follow the river.|There it is. Reedwater beacon. Grado must have put it out.",
+            "speak;Franz;If I light it again, a watch patrol will know where to find me.|I'll use the trees and keep off the open road until I can cross.",
+            "remove_portrait;Franz"
+        ],
+        "nid": "Franz_Relief Road to Reedwater"
+    }
+]

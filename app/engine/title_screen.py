@@ -9,7 +9,7 @@ from app.data.database.difficulty_modes import GrowthOption, PermadeathOption
 from app.engine import banner, base_surf
 from app.engine import config as cf
 from app.engine import (dialog, engine, gui, image_mods, menus, particles,
-                        save, text_funcs)
+                        save, text_funcs, ui_localization)
 from app.engine.background import PanoramaBackground
 from app.engine.fluid_scroll import FluidScroll
 from app.engine.fonts import FONT
@@ -43,9 +43,19 @@ class TitleStartState(State):
         imgs = RESOURCES.panoramas.get('title_background')
         self.bg = PanoramaBackground(imgs) if imgs else None
         game.memory['title_bg'] = self.bg
-        press_start_sprite = SPRITES.get('press_start')
-        if press_start_sprite:
-            self.press_start = gui.Logo(press_start_sprite, (WINWIDTH//2, 4*WINHEIGHT//5))
+        prompt_center = (WINWIDTH//2, 4*WINHEIGHT//5)
+        press_start = SPRITES.get('press_start', fallback=None)
+        # A project's own prompt artwork takes precedence over the stock prompt.
+        prompt_path = SPRITES['press_start'].full_path if press_start else None
+        if (prompt_path and os.path.normpath(prompt_path) == os.path.join('sprites', 'press_start.png')
+                and ui_localization.uses_simplified_chinese()):
+            text = text_funcs.translate('Press Start')
+            font = FONT['text-yellow']
+            prompt = engine.create_surface((max(1, font.width(text)), font.height), transparent=True)
+            font.blit(text, prompt)
+            self.press_start = gui.Logo(prompt, prompt_center, num_frames=1)
+        elif press_start:
+            self.press_start = gui.Logo(press_start, prompt_center)
         else:
             self.press_start = None
 

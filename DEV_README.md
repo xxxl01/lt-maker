@@ -19,6 +19,18 @@ To type check, run `mypy app/`, which will run the `mypy` type checker on the en
 
 ## Windows GPU display
 
+Double-click `LT-Maker.cmd` and choose `E` to open the editor or `P` to play
+`default.ltproj` from the title screen. To play another project, drag its
+`.ltproj` folder onto the launcher or use PowerShell from the engine directory.
+
+```powershell
+.\LT-Maker.cmd edit
+.\LT-Maker.cmd play 'D:\Games\My Project.ltproj'
+```
+
+The launcher and the editor's test commands use this checkout's engine and
+`saves/config.ini`. The default `screen_size=4` sets a 960 × 640 window.
+
 Set the following environment variable before launching the editor or the game
 to let SDL scale the native game surface on the GPU. The engine logs the
 selected renderer and falls back to the regular display if acceleration is unavailable.

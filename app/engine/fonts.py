@@ -1,6 +1,8 @@
 from typing import Dict
+import pygame
+
 from app.data.resources.resources import RESOURCES
-from app.engine import bmpfont
+from app.engine import bmpfont, ui_localization
 from app.utilities.typing import NID
 
 NORMAL_FONT_COLORS = ['white', 'blue', 'green', 'red', 'orange', 'grey', 'yellow', 'brown', 'purple', 'navy']
@@ -20,8 +22,16 @@ def load_fonts(headless: bool = False):
     global FONT
     global NORMAL_FONT_COLORS
     FONT.clear()
+    shared_sizes = ui_localization.SIMPLIFIED_CHINESE_FONT_SIZES if ui_localization.uses_simplified_chinese() else {}
+    shared_fonts: Dict[int, pygame.font.Font] = {}
     for font in RESOURCES.fonts.values():
-        bmp_font = bmpfont.BmpFont(font, headless=headless)
+        fallback = None
+        size = shared_sizes.get(font.nid)
+        if size and not font.fallback_ttf:
+            if size not in shared_fonts:
+                shared_fonts[size] = pygame.font.Font(str(ui_localization.SIMPLIFIED_CHINESE_FONT), size)
+            fallback = shared_fonts[size]
+        bmp_font = bmpfont.BmpFont(font, headless=headless, fallback=fallback)
         FONT[font.nid] = bmp_font
         for color_name in font.palettes:
             font_name_with_color = '%s-%s' % (font.nid, color_name)

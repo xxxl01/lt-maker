@@ -152,6 +152,18 @@ class SettingsMenuState(State):
                 return
 
     def take_input(self, event):
+        if self.state in ('top_menu', 'menu', 'reset_button') and event in (None, 'UP', 'DOWN'):
+            wheel = get_input_manager().get_mouse_wheel()
+            if wheel:
+                amount, position = wheel
+                menu = self.current_menu
+                x, y = menu.get_topleft()
+                if in_rect(position, (x, y, menu.get_menu_width(), menu.get_menu_height())):
+                    menu.scroll_rows(-amount)
+                    menu.takes_input = True
+                    self.state = 'menu'
+                return
+
         first_push = self.fluid.update()
         directions = self.fluid.get_directions()
 
@@ -372,7 +384,8 @@ class SettingsMenuState(State):
         else:
             text = 'Change controller bindings.'
         text = text_funcs.translate(text)
-        FONT['text'].blit_center(text, surf, (WINWIDTH//2, WINHEIGHT - height))
+        font, text = settings_menu.fit_text(text, 'text', WINWIDTH - 8)
+        font.blit_center(text, surf, (WINWIDTH//2, WINHEIGHT - height))
 
     def draw(self, surf):
         if self.bg:

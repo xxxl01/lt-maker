@@ -9,6 +9,7 @@ from app.editor.terrain_painter_menu import TerrainPainterMenu
 from app.editor.tilemap_editor import PaintTool
 from app.editor.undo_keys import set_undo_shortcuts
 from app.extensions.tiled_view import DraggableTileImageView
+from app.extensions.map_navigation import MapNavigationMixin
 from app.data.resources.tiles import TileSet
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
@@ -16,7 +17,7 @@ from PyQt5.QtWidgets import (QAction, QActionGroup, QDesktopWidget, QDialog,
                              QDialogButtonBox, QFrame, QHBoxLayout, QSplitter, QToolBar,
                              QVBoxLayout)
 
-class TileSetEditorView(DraggableTileImageView):
+class TileSetEditorView(MapNavigationMixin, DraggableTileImageView):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.tileset: TileSet = None

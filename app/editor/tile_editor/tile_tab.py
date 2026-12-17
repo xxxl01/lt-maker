@@ -177,8 +177,8 @@ class TileMapDatabase(TileTab):
             tile_model.create_tilemap_pixmap(current_tilemap)
             self.update_list()
 
-def get_tilesets() -> tuple:
-    window = SingleResourceEditor(TileSetDatabase, ["tilesets"], picker=True)
+def get_tilesets(parent=None) -> tuple:
+    window = SingleResourceEditor(TileSetDatabase, ["tilesets"], parent, picker=True)
     result = window.exec_()
     if result == QDialog.Accepted:
         selected_tileset = window.tab.current
@@ -186,8 +186,8 @@ def get_tilesets() -> tuple:
     else:
         return None, False
 
-def get_tilemaps() -> tuple:
-    window = SingleResourceEditor(TileMapDatabase, ["tilemaps"], picker=True)
+def get_tilemaps(parent=None) -> tuple:
+    window = SingleResourceEditor(TileMapDatabase, ["tilemaps"], parent, picker=True)
     result = window.exec_()
     if result == QDialog.Accepted:
         selected_tilemap = window.tab.current

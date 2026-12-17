@@ -11,9 +11,9 @@ MARKER = 'TEST_MARKER_TERRAIN'
 
 class TilemapEditorSaveTests(unittest.TestCase):
     '''
-    The tilemap editor has only Close, which keeps its edits, as every editor window
-    does; undo takes them back. Like every resource edit, they reach the project on
-    disk when the project is saved.
+    Close keeps the tilemap's edits; undo takes them back. Save writes the project
+    without closing the map window. Like every resource edit, map edits otherwise
+    reach disk when the project is saved.
     '''
 
     @classmethod
@@ -128,6 +128,27 @@ class TilemapEditorSaveTests(unittest.TestCase):
         self.edit_and_close(MapEditor(None, RESOURCES.tilemaps[0]))
 
         self.assertEqual(before, self.terrain_on_disk())
+
+    def test_new_map_can_be_saved_before_its_editor_closes(self):
+        from app.data.resources.resources import RESOURCES
+        from app.editor.tile_editor.tile_model import TileMapModel
+        from app.editor.tilemap_editor import MapEditor
+        created = []
+
+        def save_while_open(editor):
+            created.append(editor.current.nid)
+            self.assertIs(RESOURCES.tilemaps.get(editor.current.nid), editor.current)
+            editor.current.layers[0].terrain_grid[(0, 0)] = MARKER
+            editor.commit_edit()
+            RESOURCES.save(self.proj)
+            editor.reject()
+
+        model = TileMapModel(RESOURCES.tilemaps, None)
+        with patch.object(MapEditor, 'exec_', save_while_open):
+            model.create_new()
+        self.assertEqual(1, RESOURCES.tilemaps.keys().count(created[0]))
+        RESOURCES.load(self.proj, self.version)
+        self.assertEqual(MARKER, RESOURCES.tilemaps.get(created[0]).layers[0].terrain_grid[(0, 0)])
 
 
 class TileEditorUndoTests(TilemapEditorSaveTests):

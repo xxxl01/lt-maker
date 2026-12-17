@@ -4,6 +4,12 @@ _last updated 2026-09-18_
 
 This editor is mainly used to provide info text (also known as R-text) for various menu options, as well as to fill out generic dialogue options such as for shops. If an option is missing a description, its intended NID will act as a placeholder. For help with supporting non-English languages, refer to the [Fonts and Languages Guide](Fonts-Guide).
 
+## Simplified Chinese game UI
+
+In **Constants → Main → Miscellaneous Constants**, set **Game UI Language** to `zh_CN` to use the engine's Simplified Chinese menu labels, help text, and fallback font. The default is `en_US`. Add an entry in **Translations** to use your game's own wording, for example `Options` with the text `选项`. Unedited English descriptions copied from the default project use the built-in translation automatically.
+
+Custom fallback fonts configured in **Fonts** take priority. You can translate names and descriptions in their own database tabs and supply project artwork for sprites that contain text.
+
 ## Title Screen Text
 
 To replace the text that says '_attribution' on the title screen of your project, simply add an entry to the translations with the NID `_attribution`.

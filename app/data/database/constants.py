@@ -50,6 +50,9 @@ class ConstantCatalog(Data[Constant]):
         return [elem.save() for elem in self._list]
 
     def restore(self, ser_data):
+        # Older projects have no language setting. Reset it when switching projects.
+        if ui_language := self.get('game_ui_language'):
+            ui_language.value = 'en_US'
         # Assign each constant with the correct value
         for nid, value in ser_data:
             constant = self.get(nid)
@@ -138,6 +141,7 @@ constants = ConstantCatalog([
     Constant('zero_move', "Show Movement as 0 if AI does not move", ConstantType.BOOL, False, ConstantTag.AI),
     Constant('game_nid', "Game Unique Identifier", ConstantType.NID, "LT", ConstantTag.TITLE),
     Constant('title', "Game Title", ConstantType.STR, "Lex Talionis Game", ConstantTag.TITLE),
+    Constant('game_ui_language', "Game UI Language", ['en_US', 'zh_CN'], 'en_US', ConstantTag.TITLE),
     Constant('title_particles', "Display particle effect on title screen", ConstantType.BOOL, True, ConstantTag.TITLE),
     Constant('title_sound', "Access sound room in Extras on title screen", ConstantType.BOOL, True, ConstantTag.TITLE),
     Constant('title_credits', "Show Credits option on title screen", ConstantType.BOOL, True, ConstantTag.TITLE),

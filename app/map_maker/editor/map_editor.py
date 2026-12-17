@@ -354,6 +354,8 @@ class MapEditor(QMainWindow):
 
     def create_toolbar(self):
         self.toolbar = self.addToolBar("Edit")
+        self.toolbar.addAction(self.save_action)
+        self.toolbar.addSeparator()
         self.toolbar.addAction(self.brush_action)
         self.toolbar.addAction(self.paint_action)
         self.toolbar.addAction(self.erase_action)

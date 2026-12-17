@@ -1,0 +1,15 @@
+[
+    {
+        "name": "The Signal Fails",
+        "trigger": "unit_death",
+        "level_nid": "Franz_Relief",
+        "condition": "unit.nid in ('Franz', 'Gilliam')",
+        "commands": [],
+        "only_once": true,
+        "priority": 25,
+        "_source": [
+            "lose_game"
+        ],
+        "nid": "Franz_Relief The Signal Fails"
+    }
+]

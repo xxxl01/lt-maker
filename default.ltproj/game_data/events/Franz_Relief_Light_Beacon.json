@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Light Beacon",
+        "trigger": "Light Beacon",
+        "level_nid": "Franz_Relief",
+        "condition": "unit.nid == 'Franz' and game.turncount >= 2 and game.check_dead('ReedwaterCaptain')",
+        "commands": [],
+        "only_once": true,
+        "priority": 20,
+        "_source": [
+            "sound;Torch",
+            "add_weather;fire_pillar;8,1",
+            "wait;500",
+            "add_portrait;Franz;Left;no_block",
+            "add_portrait;Gilliam;Right",
+            "speak;Franz;It's lit! Will they see the smoke from Mulan?",
+            "speak;Gilliam;They will. I saw another Grado column on the Mulan road earlier today. Princess Tana is there.",
+            "speak;Franz;Then we'd better reach Mulan before that column does.",
+            "speak;Gilliam;Good. You know the way back to your princess. I'll get you through the border.",
+            "remove_portrait;Gilliam;no_block",
+            "remove_portrait;Franz",
+            "win_game"
+        ],
+        "nid": "Franz_Relief Light Beacon"
+    }
+]

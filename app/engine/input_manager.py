@@ -30,6 +30,7 @@ class InputManager():
         self.key_down_events = []
         self.change_keymap_mode = False
         self.current_mouse_position = None
+        self._mouse_wheel = None
 
         self.unavailable_button = None
 
@@ -128,6 +129,12 @@ class InputManager():
             return self._raw_to_game_coords(self.current_mouse_position)
         return None
 
+    def get_mouse_wheel(self) -> tuple[int, tuple[int, int]] | None:
+        if self._mouse_wheel is not None:
+            amount, position = self._mouse_wheel
+            return amount, self._raw_to_game_coords(position)
+        return None
+
     def get_real_mouse_position(self) -> tuple[int, int] | None:
         """
         Works whether or not mouse has been moved recently.
@@ -177,6 +184,23 @@ class InputManager():
         """Forgets the buttons just pressed and released. Held buttons stay held"""
         self.key_up_events.clear()
         self.key_down_events.clear()
+        self._mouse_wheel = None
+
+    def _read_mouse_wheel(self, events):
+        wheel = [event for event in events if event.type == engine.MOUSEWHEEL and event.y]
+        legacy = [event for event in events if event.type == engine.MOUSEBUTTONDOWN and event.button in (4, 5)]
+        # A wheel notch can produce both events. Count it once, and use the
+        # legacy position on pygame versions whose wheel event has no position.
+        if wheel:
+            amount = sum(event.y for event in wheel)
+            position = getattr(wheel[-1], 'pos', None) or (legacy[-1].pos if legacy else engine.get_mouse_pos())
+        elif legacy:
+            amount = sum(1 if event.button == 4 else -1 for event in legacy)
+            position = legacy[-1].pos
+        else:
+            return
+        if amount:
+            self._mouse_wheel = amount, position
 
     def process_input(self, events):
         self.clear_events()
@@ -203,6 +227,8 @@ class InputManager():
         # Forgotten every frame, so a position from before the mouse was
         # turned off does not keep steering the cursor
         self.current_mouse_position = None
+        if not self.change_keymap_mode and not self.capture_action:
+            self._read_mouse_wheel(events)
         if not self.change_keymap_mode and not self.capture_action and cf.SETTINGS['mouse']:
             for event in events:
                 if event.type == engine.MOUSEBUTTONDOWN:

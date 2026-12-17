@@ -652,7 +652,7 @@ class InfoMenuState(State):
                     build_groove(surf, (27, 16 * idx + 32), total_length, frac)
 
             # Name
-            name = curr_stat.name
+            name = text_funcs.translate(curr_stat.name)
             color = 'yellow'
             if DB.stats.get(stat_nid).growth_colors and self.unit.team == 'player':
                 color = self.growth_colors(unit_funcs.growth_rate(self.unit, stat_nid))
@@ -673,7 +673,7 @@ class InfoMenuState(State):
             curr_stat = DB.stats.get(stat_nid)
 
             # Name
-            name = curr_stat.name
+            name = text_funcs.translate(curr_stat.name)
             color = 'yellow'
             if DB.stats.get(stat_nid).growth_colors and self.unit.team == 'player':
                 color = self.growth_colors(unit_funcs.growth_rate(self.unit, stat_nid))

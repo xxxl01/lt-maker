@@ -12,6 +12,7 @@ from app.editor.overworld_editor.road_sprite_wrapper import RoadSpriteWrapper
 from app.editor.settings import MainSettingsController
 from app.data.resources.resources import RESOURCES
 from app.editor.settings.preference_definitions import Preference
+from app.extensions.map_navigation import MapNavigationMixin
 from app.sprites import SPRITES
 from app.utilities import utils
 from PyQt5.QtCore import Qt, pyqtSignal
@@ -21,7 +22,7 @@ from PyQt5.QtWidgets import QGraphicsScene, QGraphicsView
 if TYPE_CHECKING:
     from app.editor.level_editor.level_editor import LevelEditor
 
-class SimpleMapView(QGraphicsView):
+class SimpleMapView(MapNavigationMixin, QGraphicsView):
     min_scale = 1
     max_scale = 4
     position_clicked = pyqtSignal(int, int)
@@ -208,13 +209,6 @@ class SimpleMapView(QGraphicsView):
         if self.screen_scale > self.min_scale:
             self.screen_scale -= 1
             self.scale(0.5, 0.5)
-
-    def wheelEvent(self, event):
-        if event.angleDelta().y() > 0:
-            self.zoom_in()
-        elif event.angleDelta().y() < 0:
-            self.zoom_out()
-
 
 class GlobalModeLevelMapView(SimpleMapView):
     def __init__(self, window=None):

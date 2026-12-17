@@ -1,13 +1,17 @@
+import math
+import re
+import unicodedata
 from typing import List
 
+from app.engine import ui_localization
 from app.engine.graphics.text.text_renderer import text_width
 
 
 def translate(string):
     from app.data.database.database import DB
-    if string in DB.translations:
-        return DB.translations.get(string).text
-    return string
+
+    project_translation = DB.translations.get(string)
+    return ui_localization.translate_ui(string, project_translation.text if project_translation is not None else None)
 
 
 def text_evaluate(string, local_args=None):
@@ -37,6 +41,57 @@ def get_max_width(font_name, text_list):
     return max(text_width(font_name, t) for t in text_list)
 
 
+def is_cjk(character: str) -> bool:
+    return bool(character) and unicodedata.east_asian_width(character) in ('W', 'F')
+
+
+def can_break_between(previous: str, following: str) -> bool:
+    """CJK break opportunity, keeping opening and closing punctuation attached."""
+    if not previous or not following or previous.isspace() or following.isspace():
+        return False
+    if following in ',.!?:;)]}，。、；：？！）】》」』〉〕］｝…％%”’':
+        return False
+    if previous in '([{（【《「『〈〔［｛“‘' or unicodedata.combining(following):
+        return False
+    return is_cjk(previous) or is_cjk(following)
+
+
+def next_wrap_unit_end(string: str, start: int) -> int:
+    end = start + 1
+    while end < len(string):
+        if string[end] == ' ' or can_break_between(string[end - 1], string[end]):
+            break
+        end += 1
+    return end
+
+
+def _cjk_line_wrap(font_name, string: str, width: int, pad: bool) -> List[str]:
+    # Tags stay in the text but do not introduce break opportunities themselves.
+    units = []
+    current = ''
+    previous = ''
+    for token in re.findall(r'<[^>]*>|[\s\S]', string.strip()):
+        if not token.startswith('<') or len(token) == 1:
+            if token == ' ' or previous == ' ' or can_break_between(previous, token):
+                units.append(current)
+                current = ''
+            previous = token
+        current += token
+    units.append(current)
+
+    lines = []
+    current = ''
+    for unit in units:
+        if current and text_width(font_name, current + unit) > width:
+            lines.append(current.rstrip() + (' ' if pad else ''))
+            current = ''
+        if current or unit.strip():
+            current += unit
+    if current:
+        lines.append(current.rstrip() + (' ' if pad else ''))
+    return lines
+
+
 def split(font_name, string, num_lines, max_width):
     """
     This takes a string of text and wraps it into multiple lines
@@ -46,6 +101,9 @@ def split(font_name, string, num_lines, max_width):
     No method to force a skip: (`\n`, {br}) are ignored
     """
     total_length = text_width(font_name, string)
+    if any(is_cjk(character) for character in string):
+        width = min(max_width, max(1, math.ceil(total_length / max(1, num_lines))))
+        return line_wrap(font_name, string, width)
     lines = []
     for line in range(num_lines):
         lines.append([])
@@ -94,6 +152,8 @@ def line_wrap(font_name, string: str, width: int, pad=False) -> List[str]:
     No method to force a skip: (`\n`, {br}) are ignored
     """
     assert width > 0
+    if any(is_cjk(character) for character in string):
+        return _cjk_line_wrap(font_name, string, width, pad)
     chunks = line_chunk(string)
     chunks.reverse()
     space_length = text_width(font_name, ' ')

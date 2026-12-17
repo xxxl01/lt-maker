@@ -362,9 +362,14 @@ class Dialog:
         line_starts = [0]
         for index, character in enumerate(block):
             if character == ' ':
-                next_word = block[index + 1:].split(' ')[0]
+                end = text_funcs.next_wrap_unit_end(block, index + 1)
+                next_word = block[index + 1:end]
                 if text_width(self.font_type, block[line_starts[-1]:index + 1 + len(next_word)]) > width:
                     line_starts.append(index + 1)
+            elif index > line_starts[-1] and text_funcs.can_break_between(block[index - 1], character):
+                end = text_funcs.next_wrap_unit_end(block, index)
+                if text_width(self.font_type, block[line_starts[-1]:end]) > width:
+                    line_starts.append(index)
         return line_starts
 
     def _width_before_wait(self, block: str, line_starts: List[int], offset: int) -> int:
@@ -443,6 +448,8 @@ class Dialog:
             self.portrait.stop_talking()  # We will turn this back on if we reach a spoken character
 
         command = self.text_commands[self.text_index]
+        if len(command) == 1 and command != ' ':
+            self._wrap_before_character(command)
         if command in ("{br}", "{break}", "{sub_break}"):
             self._next_line()
         elif command == "{w}" or command == "{wait}":
@@ -494,8 +501,9 @@ class Dialog:
 
     def _get_next_word(self, text_index):
         word = ""
-        for letter in self.text_commands[self.text_index + 1:]:
-            if letter == " ":
+        previous = self.text_commands[text_index]
+        for letter in self.text_commands[text_index + 1:]:
+            if letter == " " or (len(letter) == 1 and text_funcs.can_break_between(previous, letter)):
                 break
             elif len(letter) > 1:  # Command
                 if letter.startswith("{"):
@@ -505,7 +513,23 @@ class Dialog:
                     word += letter
             else:
                 word += letter
+                previous = letter
         return word
+
+    def _wrap_before_character(self, character: str):
+        start, stop = self.text_indices[-1]
+        if start == stop:
+            return
+        previous = next((self.text_commands[index] for index in range(self.text_index - 1, -1, -1)
+                         if len(self.text_commands[index]) == 1), '')
+        if not text_funcs.can_break_between(previous, character):
+            return
+        unit = character + self._get_next_word(self.text_index)
+        next_width = self.tagged_text[start:stop + len(unit)].width()
+        if self._cursor_drawn_after(self.text_index + len(unit)):
+            next_width += self.cursor_gap + self.cursor.get_width()
+        if next_width > self.text_width:
+            self._next_line()
 
     def _cursor_drawn_after(self, text_index: int) -> bool:
         """

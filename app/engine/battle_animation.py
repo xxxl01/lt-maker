@@ -103,6 +103,7 @@ class BattleAnimation():
 
         self.wait_for_hit: bool = False
         self._dodge_started = False
+        self._pending_dodge_hold: Optional[bool] = None
         self._dodge_waiting_on: Optional[BattleAnimation] = None
         self.script_idx = 0
         self.current_frame = None
@@ -237,6 +238,7 @@ class BattleAnimation():
         self.script_idx = 0
         self.wait_for_hit = True
         self._dodge_started = False
+        self._pending_dodge_hold = None
         self._dodge_waiting_on = None
         self.reset_frames()
 
@@ -395,9 +397,19 @@ class BattleAnimation():
         attacker = self._dodge_waiting_on
         return attacker is not None and attacker.current_pose == 'Miss' and attacker.state == 'run'
 
+    def _start_pending_dodge(self):
+        hold = self._pending_dodge_hold
+        self._pending_dodge_hold = None
+        if hold is not None and self.partner_anim:
+            self.partner_anim.dodge()
+            if hold:
+                self.partner_anim._dodge_waiting_on = self
+
     def update(self):
         self.lr_now = self.lr_offset.pop() if self.lr_offset else None
         if self.state == 'run':
+            if self._pending_dodge_hold is not None:
+                self._start_pending_dodge()
             # Read script
             if self.frame_count >= self.num_frames:
                 self.processing = True
@@ -541,10 +553,11 @@ class BattleAnimation():
                 self.in_basic_state = True
         elif command.nid == 'start_dodge':
             if self.partner_anim and not self._dodge_started:
-                self.partner_anim.dodge()
+                # Start on the next animation tick without delaying the attack script.
+                self._pending_dodge_hold = any(
+                    cmd.nid == 'release_dodge' for cmd in self.script[self.script_idx + 1:]
+                )
                 self._dodge_started = True
-                if any(cmd.nid == 'release_dodge' for cmd in self.script[self.script_idx + 1:]):
-                    self.partner_anim._dodge_waiting_on = self
         elif command.nid == 'hold_dodge':
             if self._holding_dodge():
                 # Retry this command on the next update without advancing the pose.
@@ -553,9 +566,14 @@ class BattleAnimation():
             else:
                 self._dodge_waiting_on = None
         elif command.nid == 'release_dodge':
+            if self._pending_dodge_hold is not None:
+                self._pending_dodge_hold = False
             if self.partner_anim and self.partner_anim._dodge_waiting_on is self:
                 self.partner_anim._dodge_waiting_on = None
         elif command.nid == 'miss':
+            # A script can mark the dodge and the miss on the same tick.
+            if self._pending_dodge_hold is not None:
+                self._start_pending_dodge()
             self.owner.start_hit(miss=True)
             if self.partner_anim and not self._dodge_started:
                 self.partner_anim.dodge()

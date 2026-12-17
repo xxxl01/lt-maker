@@ -10,7 +10,7 @@ def base_config() -> OrderedDict:
     return OrderedDict([('debug', 1),
                         ('all_saves', 0),
                         ('random_seed', -1),
-                        ('screen_size', 2),
+                        ('screen_size', 4),
                         ('fullscreen', 0),
                         ('sound_buffer_size', 2),
                         ('animation', 'Always'),

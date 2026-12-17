@@ -12,6 +12,7 @@ from app.map_maker.editor.draw_tilemap import update_tile_grid, simple_draw_tile
 import app.map_maker.utilities as map_utils
 from app.map_maker.qt_renderers.renderer_database import RENDERERS
 from app.editor import timer
+from app.extensions.map_navigation import MapNavigationMixin
 
 class PaintTool(IntEnum):
     NoTool = 0
@@ -21,7 +22,7 @@ class PaintTool(IntEnum):
     CliffMarker = 4
     PaletteOrigin = 5  # Places a palette field source's origin
 
-class MapEditorView(QGraphicsView):
+class MapEditorView(MapNavigationMixin, QGraphicsView):
     min_scale = 1
     max_scale = 6
 
@@ -376,9 +377,3 @@ class MapEditorView(QGraphicsView):
         if self.screen_scale > self.min_scale:
             self.screen_scale -= 1
             self.scale(0.5, 0.5)
-
-    def wheelEvent(self, event):
-        if event.angleDelta().y() > 0:
-            self.zoom_in()
-        elif event.angleDelta().y() < 0:
-            self.zoom_out()
