@@ -672,6 +672,15 @@ class InfoMenuState(State):
         for idx, stat_nid in enumerate(self.right_stats):
             curr_stat = DB.stats.get(stat_nid)
 
+            # Groove, as the left column has
+            if not growths:
+                max_stat = self.unit.get_stat_cap(stat_nid)
+                if max_stat > 0:
+                    total_length = int(max_stat / curr_stat.maximum * 42)
+                    base_value = self.unit.stats.get(stat_nid, 0) + self.unit.subtle_stat_bonus(stat_nid)
+                    frac = utils.clamp(base_value / max_stat, 0, 1)
+                    build_groove(surf, (91, 16 * idx + 32), total_length, frac)
+
             # Name
             name = text_funcs.translate(curr_stat.name)
             color = 'yellow'

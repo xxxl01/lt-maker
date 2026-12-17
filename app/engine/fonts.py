@@ -27,12 +27,13 @@ def load_fonts(headless: bool = False):
     for font in RESOURCES.fonts.values():
         fallback = None
         spec = shared_specs.get(font.nid)
+        y_offset = spec[2] if spec else 0
         if spec and not font.fallback_ttf:
-            path, size = spec
+            path, size, _ = spec
             if (path, size) not in shared_fonts:
                 shared_fonts[(path, size)] = pygame.font.Font(str(path), size)
             fallback = shared_fonts[(path, size)]
-        bmp_font = bmpfont.BmpFont(font, headless=headless, fallback=fallback)
+        bmp_font = bmpfont.BmpFont(font, headless=headless, fallback=fallback, fallback_y_offset=y_offset)
         FONT[font.nid] = bmp_font
         for color_name in font.palettes:
             font_name_with_color = '%s-%s' % (font.nid, color_name)

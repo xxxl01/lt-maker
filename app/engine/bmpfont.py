@@ -21,8 +21,12 @@ class FallbackFont():
         headless: If True, surfaces are created without convert_alpha(). Required
             when no pygame display has been initialised (e.g. editor previews).
     """
-    def __init__(self, font: pygame.font.Font, height: int, outline: bool, headless: bool = False):
+    def __init__(self, font: pygame.font.Font, height: int, outline: bool, headless: bool = False,
+                 y_offset: int = 0):
         self.font = font
+        # Pixels the TTF glyphs are moved down, to sit on the same baseline
+        # as the sprite sheet's Latin glyphs
+        self.y_offset = y_offset
         self.height = height
         self.outline = outline
         self.headless = headless
@@ -46,13 +50,14 @@ class FallbackFont():
             surf = self._make_surface((text_width + 2 * OUTLINE_WIDTH, self.height))
             internal = self.font.render(c, False, color)
             outline = self.font.render(c, False, outline_color)
+            top = OUTLINE_WIDTH + self.y_offset
             for i in -OUTLINE_WIDTH, OUTLINE_WIDTH:
-                surf.blit(outline, (i + OUTLINE_WIDTH, OUTLINE_WIDTH))
-                surf.blit(outline, (OUTLINE_WIDTH, i + OUTLINE_WIDTH))
-            surf.blit(internal, (OUTLINE_WIDTH, OUTLINE_WIDTH))
+                surf.blit(outline, (i + OUTLINE_WIDTH, top))
+                surf.blit(outline, (OUTLINE_WIDTH, i + top))
+            surf.blit(internal, (OUTLINE_WIDTH, top))
         else:
             surf = self._make_surface((text_width, self.height))
-            surf.blit(self.font.render(c, False, color), (0, 0))
+            surf.blit(self.font.render(c, False, color), (0, self.y_offset))
         return surf, self.char_width(c)
 
 class BmpFont():
@@ -71,7 +76,8 @@ class BmpFont():
     (see with_default_color) share this font's sheets and glyph caches, so
     changing them for one changes them for all.
     """
-    def __init__(self, font_info: Font, headless: bool = False, fallback: Optional[pygame.font.Font] = None):
+    def __init__(self, font_info: Font, headless: bool = False, fallback: Optional[pygame.font.Font] = None,
+                 fallback_y_offset: int = 0):
         self.png_path = font_info.image_path()
 
         self.font_info = font_info
@@ -88,6 +94,7 @@ class BmpFont():
                 font_info.font_index.char_height,
                 font_info.outline_font,
                 headless=headless,
+                y_offset=fallback_y_offset,
             )
 
         self.index = font_info.font_index

@@ -15,13 +15,15 @@ SIMPLIFIED_CHINESE_FONT = SIMPLIFIED_CHINESE_FONT_12
 # 10, dialogue/large text use the 12px build at 12.
 # These fonts use palettes and draw prose or UI labels. Numeric and icon
 # fonts keep their project-defined glyph coverage.
+# (ttf, native size, y offset): the offset moves the glyphs down so they share the
+# baseline of the sheet's Latin letters, which sit lower in the 16px row.
 SIMPLIFIED_CHINESE_FONTS = {
-    'bconvo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'chapter': (SIMPLIFIED_CHINESE_FONT_12, 12),
-    'convo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'iconvo': (SIMPLIFIED_CHINESE_FONT_12, 12),
-    'nconvo': (SIMPLIFIED_CHINESE_FONT_12, 12), 'rank': (SIMPLIFIED_CHINESE_FONT_12, 12),
-    'info': (SIMPLIFIED_CHINESE_FONT_10, 10), 'narrow': (SIMPLIFIED_CHINESE_FONT_10, 10),
-    'short': (SIMPLIFIED_CHINESE_FONT_10, 10), 'small': (SIMPLIFIED_CHINESE_FONT_10, 10),
-    'text': (SIMPLIFIED_CHINESE_FONT_10, 10),
+    'bconvo': (SIMPLIFIED_CHINESE_FONT_12, 12, 0), 'chapter': (SIMPLIFIED_CHINESE_FONT_12, 12, 0),
+    'convo': (SIMPLIFIED_CHINESE_FONT_12, 12, 0), 'iconvo': (SIMPLIFIED_CHINESE_FONT_12, 12, 0),
+    'nconvo': (SIMPLIFIED_CHINESE_FONT_12, 12, 0), 'rank': (SIMPLIFIED_CHINESE_FONT_12, 12, 0),
+    'info': (SIMPLIFIED_CHINESE_FONT_10, 10, 3), 'narrow': (SIMPLIFIED_CHINESE_FONT_10, 10, 2),
+    'short': (SIMPLIFIED_CHINESE_FONT_10, 10, 0), 'small': (SIMPLIFIED_CHINESE_FONT_10, 10, 2),
+    'text': (SIMPLIFIED_CHINESE_FONT_10, 10, 2),
 }
 
 

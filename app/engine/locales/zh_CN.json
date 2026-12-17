@@ -1,5 +1,6 @@
 {
     "labels": {
+        "Base Value": "基础值",
         "New Game": "新游戏",
         "Continue": "继续",
         "Load Game": "读取存档",
