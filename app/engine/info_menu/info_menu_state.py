@@ -9,6 +9,7 @@ from app.constants import WINHEIGHT, WINWIDTH
 from app.data.database.database import DB
 from app.data.resources.portraits import INFO_PORTRAIT_WIDTH, INFO_PORTRAIT_HEIGHT
 from app.data.resources.resources import RESOURCES
+from app.engine import ui_localization
 from app.engine import (background, combat_calcs, engine, equations, gui,
                         help_menu, icons, image_mods, item_funcs, item_system,
                         skill_system, text_funcs, unit_funcs)
@@ -626,6 +627,15 @@ class InfoMenuState(State):
         for idx, stat_nid in enumerate(self.right_stats):
             icons.draw_stat(surf, stat_nid, self.unit, (111, 16 * idx + 24))
 
+    @staticmethod
+    def groove_metrics():
+        """(x, full length) of a stat groove in a column. Two-character Chinese
+        labels are wider than the English ones, so the groove starts after them
+        and is shorter to keep clear of the next column."""
+        if ui_localization.uses_simplified_chinese():
+            return 34, 36
+        return 27, 42
+
     def create_personal_data_surf(self, growths=False):
         if growths:
             state = 'growths'
@@ -644,12 +654,13 @@ class InfoMenuState(State):
                 highest_stat = curr_stat.maximum
                 max_stat = self.unit.get_stat_cap(stat_nid)
                 if max_stat > 0:
-                    total_length = int(max_stat / highest_stat * 42)
+                    groove_x, groove_len = self.groove_metrics()
+                    total_length = int(max_stat / highest_stat * groove_len)
                     base_value = self.unit.stats.get(stat_nid, 0)
                     subtle_stat_bonus = self.unit.subtle_stat_bonus(stat_nid)
                     base_value += subtle_stat_bonus
                     frac = utils.clamp(base_value / max_stat, 0, 1)
-                    build_groove(surf, (27, 16 * idx + 32), total_length, frac)
+                    build_groove(surf, (groove_x, 16 * idx + 32), total_length, frac)
 
             # Name
             name = text_funcs.translate(curr_stat.name)
@@ -672,14 +683,15 @@ class InfoMenuState(State):
         for idx, stat_nid in enumerate(self.right_stats):
             curr_stat = DB.stats.get(stat_nid)
 
-            # Groove, as the left column has
-            if not growths:
+            # Only Luck has a groove in this column, as on the GBA
+            if not growths and stat_nid == 'LCK':
                 max_stat = self.unit.get_stat_cap(stat_nid)
                 if max_stat > 0:
-                    total_length = int(max_stat / curr_stat.maximum * 42)
+                    groove_x, groove_len = self.groove_metrics()
+                    total_length = int(max_stat / curr_stat.maximum * groove_len)
                     base_value = self.unit.stats.get(stat_nid, 0) + self.unit.subtle_stat_bonus(stat_nid)
                     frac = utils.clamp(base_value / max_stat, 0, 1)
-                    build_groove(surf, (91, 16 * idx + 32), total_length, frac)
+                    build_groove(surf, (groove_x + 64, 16 * idx + 32), total_length, frac)
 
             # Name
             name = text_funcs.translate(curr_stat.name)
@@ -913,7 +925,11 @@ class InfoMenuState(State):
         top, left = 104, 12
         surf.blit(battle_surf, (left, top))
         # Populate battle info
-        surf.blit(SPRITES.get('equipment_logo'), (14, top + 4))
+        if ui_localization.uses_simplified_chinese():
+            # The logo is a picture of the English word, so draw the translated one
+            render_text(surf, ['text'], [text_funcs.translate('Equipment')], ['white'], (14, top + 1))
+        else:
+            surf.blit(SPRITES.get('equipment_logo'), (14, top + 4))
         render_text(surf, ['text'], [text_funcs.translate('Rng')], ['yellow'], (78, top))
         rng_desc = text_funcs.translate_and_text_evaluate('Rng_desc', unit=self.unit)
         self.info_graph.register((96 + 78, top, 56, 16), rng_desc, 'equipment')

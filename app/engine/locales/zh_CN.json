@@ -1,5 +1,14 @@
 {
     "labels": {
+        "Rng": "射程",
+        "Atk": "攻击",
+        "Hit": "命中",
+        "Crit": "必杀",
+        "Avoid": "回避",
+        "Avo": "回避",
+        "AS": "攻速",
+        "Wt": "重量",
+        "Mt": "威力",
         "Base Value": "基础值",
         "New Game": "新游戏",
         "Continue": "继续",
